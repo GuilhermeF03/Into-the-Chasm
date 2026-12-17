@@ -5,9 +5,6 @@
 [ext_resource type="Resource" uid="uid://d8iax4t60i1t" path="res://Core/Entities/Mob/Copper Paths/Drillwing/Drillwing_D.tres" id="2_bb3cr"]
 [ext_resource type="BehaviorTree" uid="uid://diet7kvlie40v" path="res://Core/Entities/Mob/AI/Trees/Basic_Melee_BT.tres" id="3_06ngx"]
 
-
-
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_042f5"]
 shader = ExtResource("2_8nujx")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
@@ -225,18 +222,17 @@ binding/patrol_spot = NodePath("..:patrol_spot")
 binding/range_max = NodePath("..:RAYCAST_PATROL_DIST")
 binding/attack_speed = NodePath("..:ATTACK_SPEED")
 
-[node name="Drillwing" type="CharacterBody2D"]
+[node name="Drillwing" type="CharacterBody2D" unique_id=367003665]
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(5, 5)
 collision_layer = 64
 collision_mask = 4
 script = ExtResource("1_t3phh")
-ATTACK_SPEED = 600.0
 data = ExtResource("2_bb3cr")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1116782487]
 texture_filter = 1
 material = SubResource("ShaderMaterial_042f5")
 texture = SubResource("PortableCompressedTexture2D_bb3cr")
@@ -265,53 +261,51 @@ metadata/_aseprite_wizard_interface_config_ = {
 "slice_section": false
 }
 
-[node name="SightRayCast" type="RayCast2D" parent="."]
+[node name="SightRayCast" type="RayCast2D" parent="." unique_id=921806375]
 target_position = Vector2(75, 0)
 collision_mask = 8
 collide_with_areas = true
 
-[node name="PatrolRayCast" type="RayCast2D" parent="."]
+[node name="PatrolRayCast" type="RayCast2D" parent="." unique_id=1008242880]
 collision_mask = 0
 hit_from_inside = true
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1624561247]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=769364203]
 shape = SubResource("CircleShape2D_ctdae")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1927040598]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=21048151]
 shape = SubResource("CircleShape2D_042f5")
 
-[node name="Attack Area" type="Area2D" parent="."]
+[node name="Attack Area" type="Area2D" parent="." unique_id=1270974104]
 scale = Vector2(0.2, 0.2)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Area"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Area" unique_id=369328655]
 shape = SubResource("CircleShape2D_s0vdw")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_c7awx")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1909978834]
+libraries/ = SubResource("AnimationLibrary_c7awx")
+autoplay = &"idle"
 
-[node name="Body" type="CollisionShape2D" parent="."]
+[node name="Body" type="CollisionShape2D" parent="." unique_id=1248912427]
 visible = false
 position = Vector2(0, -0.8)
 shape = SubResource("CircleShape2D_yf3bw")
 
-[node name="Behaviour Tree" type="BTPlayer" parent="."]
+[node name="Behaviour Tree" type="BTPlayer" parent="." unique_id=1577419002]
 behavior_tree = ExtResource("3_06ngx")
 blackboard_plan = SubResource("BlackboardPlan_042f5")
 
-[node name="Attack timer" type="Timer" parent="."]
+[node name="Attack timer" type="Timer" parent="." unique_id=981130567]
 one_shot = true
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1808910172]

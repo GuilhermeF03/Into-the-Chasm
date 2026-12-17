@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://c82s1o4ttqg4j"]
 
 [ext_resource type="Script" uid="uid://cyutrqecprrax" path="res://Core/Systems/Crafting/Items/Recipes/Data/RecipeData.gd" id="1_45tm5"]
-[ext_resource type="PackedScene" uid="uid://dbvl2aq745kyx" path="res://Core/Systems/Combat/Items/Weapons/Sword/Standard/[P] Sword.tscn" id="1_577bg"]
-[ext_resource type="Texture2D" path="res://Items/Recipes/Art/pickable_recipe.png" id="2_s8d1l"]
 
+[sub_resource type="Resource" id="Resource_j7re4"]
+metadata/__load_path__ = "res://Core/Systems/Combat/Items/Weapons/Sword/Standard/[P] Sword.tscn"
 
-
+[sub_resource type="Resource" id="Resource_kdxon"]
+metadata/__load_path__ = "res://Items/Recipes/Art/pickable_recipe.png"
 
 [resource]
 script = ExtResource("1_45tm5")
-minerals_cost = 0
 organics_cost = 15
 cristals_cost = 15
-crafted_item = ExtResource("1_577bg")
+crafted_item = SubResource("Resource_j7re4")
 name = "Standard Sword"
 type = 1
-description = ""
-texture = ExtResource("2_s8d1l")
+texture = SubResource("Resource_kdxon")
 metadata/_custom_type_script = "uid://cyutrqecprrax"

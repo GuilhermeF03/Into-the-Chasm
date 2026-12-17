@@ -91,7 +91,6 @@ var _is_child_of_camera: bool = false
 var _is_2d: bool = false
 
 var _viewfinder_node: Control = null
-var _viewfinder_needed_check: bool = true
 
 var _camera_zoom: Vector2 = Vector2.ONE
 
@@ -103,6 +102,8 @@ var _cam_attribute_changed: bool = false
 var _cam_attribute_assigned: bool = false
 
 #region CameraAttributes
+
+var _camera_3d_attribute_resource: CameraAttributes = CameraAttributes.new()
 
 var _prev_cam_auto_exposure_scale: float = 0.4
 var _cam_auto_exposure_scale_changed: bool = false
@@ -126,19 +127,19 @@ var _cam_exposure_max_sensitivity_changed: bool = false
 var _prev_cam_dof_blur_amount: float = 0.1
 var _cam_dof_blur_amount_changed: bool = false
 
-var _cam_dof_blur_far_distance_default: float = 10
+var _cam_dof_blur_far_distance_default: float = 10.0
 var _prev_cam_dof_blur_far_distance: float = _cam_dof_blur_far_distance_default
 var _cam_dof_blur_far_distance_changed: bool = false
 
-var _cam_dof_blur_far_transition_default: float = 5
+var _cam_dof_blur_far_transition_default: float = 5.0
 var _prev_cam_dof_blur_far_transition: float = _cam_dof_blur_far_transition_default
 var _cam_dof_blur_far_transition_changed: bool = false
 
-var _cam_dof_blur_near_distance_default: float = 2
+var _cam_dof_blur_near_distance_default: float = 2.0
 var _prev_cam_dof_blur_near_distance: float = _cam_dof_blur_near_distance_default
 var _cam_dof_blur_near_distance_changed: bool = false
 
-var _cam_dof_blur_near_transition_default: float = 1
+var _cam_dof_blur_near_transition_default: float = 1.0
 var _prev_cam_dof_blur_near_transition: float = _cam_dof_blur_near_transition_default
 var _cam_dof_blur_near_transition_changed: bool = false
 
@@ -172,16 +173,16 @@ var _cam_frustum_focus_distance_changed: bool = false
 
 #endregion
 
-var _prev_cam_h_offset: float = 0
+var _prev_cam_h_offset: float = 0.0
 var _cam_h_offset_changed: bool = false
 
-var _prev_cam_v_offset: float = 0
+var _prev_cam_v_offset: float = 0.0
 var _cam_v_offset_changed: bool = false
 
-var _prev_cam_fov: float = 75
+var _prev_cam_fov: float = 75.0
 var _cam_fov_changed: bool = false
 
-var _prev_cam_size: float = 1
+var _prev_cam_size: float = 1.0
 var _cam_size_changed: bool = false
 
 var _prev_cam_frustum_offset: Vector2 = Vector2.ZERO
@@ -190,8 +191,10 @@ var _cam_frustum_offset_changed: bool = false
 var _prev_cam_near: float = 0.05
 var _cam_near_changed: bool = false
 
-var _prev_cam_far: float = 4000
+var _prev_cam_far: float = 4000.0
 var _cam_far_changed: bool = false
+
+var _canvas_layer: CanvasLayer = null
 
 #endregion
 
@@ -275,6 +278,8 @@ func _enter_tree() -> void:
 		else:
 			_is_2d = false
 			camera_3d = parent
+			## Forcefully disable Physics Interpolation
+			camera_3d.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 		if not is_node_ready():	return
 
@@ -301,7 +306,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	# Waits for the first process tick to finish before initializing any logic
-	# This should help with avoiding ocassional erratic camera movement upon running a scene
+	# This should help with avoiding occasional erratic camera movement upon running a scene
 	await get_tree().process_frame
 
 	process_priority = 300
@@ -379,6 +384,7 @@ func _find_pcam_with_highest_priority() -> void:
 
 	for pcam in pcam_list:
 		#_check_pcam_priority(pcam)
+		_assign_default_third_person_shape(pcam)
 		if not _pcam_is_in_host_layer(pcam): continue
 		if not pcam.visible: continue # Prevents hidden PCams from becoming active
 		if pcam.priority >= pcam_priority:
@@ -454,6 +460,7 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 				var _attributes: CameraAttributes = camera_3d.attributes
 
 				_prev_cam_exposure_multiplier = _attributes.exposure_multiplier
+				_prev_cam_exposure_sensitivity = _attributes.exposure_sensitivity
 				_prev_cam_auto_exposure_scale = _attributes.auto_exposure_scale
 				_prev_cam_auto_exposure_speed = _attributes.auto_exposure_speed
 
@@ -523,18 +530,6 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 		_active_pcam_priority = _active_pcam_3d.priority
 		_active_pcam_has_damping = _active_pcam_3d.follow_damping
 
-		if not Engine.is_editor_hint():
-			# Assigns a default shape to SpringArm3D node is none is supplied
-			if _active_pcam_3d.follow_mode == _active_pcam_3d.FollowMode.THIRD_PERSON:
-				if not _active_pcam_3d.shape:
-
-					var pyramid_shape_data = Engine.get_singleton("PhysicsServer3D").call("shape_get_data",
-						camera_3d.get_pyramid_shape_rid()
-					)
-					var shape = ClassDB.instantiate("ConvexPolygonShape3D")
-					shape.points = pyramid_shape_data
-					_active_pcam_3d.shape = shape
-
 		if not _active_pcam_3d.physics_target_changed.is_connected(_check_pcam_physics):
 			_active_pcam_3d.physics_target_changed.connect(_check_pcam_physics)
 
@@ -548,38 +543,19 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 			_active_pcam_3d.camera_3d_resource_property_changed.connect(_camera_3d_resource_property_changed)
 
 		# Checks if the Camera3DResource has changed from the previous active PCam3D
-		if _active_pcam_3d.camera_3d_resource:
-			# Signal to detect if the Camera3D properties are being changed in the inspector
-			# This is to prevent accidential misalignment between the Camera3D and Camera3DResource
-			if Engine.is_editor_hint():
-				if not Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.is_connected(_camera_3d_edited):
-					Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.connect(_camera_3d_edited)
-			if _prev_cam_h_offset != _active_pcam_3d.h_offset:
-				_cam_h_offset_changed = true
-			if _prev_cam_v_offset != _active_pcam_3d.v_offset:
-				_cam_v_offset_changed = true
-			if _prev_cam_fov != _active_pcam_3d.fov:
-				_cam_fov_changed = true
-			if _prev_cam_size != _active_pcam_3d.size:
-				_cam_size_changed = true
-			if _prev_cam_frustum_offset != _active_pcam_3d.frustum_offset:
-				_cam_frustum_offset_changed = true
-			if _prev_cam_near != _active_pcam_3d.near:
-				_cam_near_changed = true
-			if _prev_cam_far != _active_pcam_3d.far:
-				_cam_far_changed = true
-		else:
-			_cam_h_offset_changed = false
-			_cam_v_offset_changed = false
-			_cam_fov_changed = false
-			_cam_size_changed = false
-			_cam_frustum_offset_changed = false
-			_cam_near_changed = false
-			_cam_far_changed = false
-			_cam_attribute_changed = false
-			if Engine.is_editor_hint():
-				if Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.is_connected(_camera_3d_edited):
-					Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.disconnect(_camera_3d_edited)
+		# Signal to detect if the Camera3D properties are being changed in the inspector
+		# This is to prevent accidental misalignment between the Camera3D and Camera3DResource
+		if Engine.is_editor_hint():
+			if not Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.is_connected(_camera_3d_edited):
+				Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.connect(_camera_3d_edited)
+
+		_cam_h_offset_changed = true if _prev_cam_h_offset != _active_pcam_3d.h_offset else false
+		_cam_v_offset_changed = true if _prev_cam_v_offset != _active_pcam_3d.v_offset else false
+		_cam_fov_changed = true if _prev_cam_fov != _active_pcam_3d.fov else false
+		_cam_size_changed = true if _prev_cam_size != _active_pcam_3d.size else false
+		_cam_frustum_offset_changed = true if _prev_cam_frustum_offset != _active_pcam_3d.frustum_offset else false
+		_cam_near_changed = true if _prev_cam_near != _active_pcam_3d.near else false
+		_cam_far_changed = true if _prev_cam_far != _active_pcam_3d.far else false
 
 		if _active_pcam_3d.attributes == null:
 			_cam_attribute_changed = false
@@ -588,6 +564,12 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 				_prev_cam_attributes = _active_pcam_3d.attributes
 				_cam_attribute_changed = true
 				var _attributes: CameraAttributes = _active_pcam_3d.attributes
+
+				if camera_3d.attributes == null:
+					camera_3d.attributes = _attributes.duplicate()
+					_cam_attribute_assigned = true
+
+				camera_3d.attributes.auto_exposure_enabled = _attributes.auto_exposure_enabled
 
 				if _prev_cam_auto_exposure_scale != _attributes.auto_exposure_scale:
 					_cam_auto_exposure_scale_changed = true
@@ -601,10 +583,10 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 				if _attributes is CameraAttributesPractical:
 					_cam_attribute_type = 0
 
-					if camera_3d.attributes == null:
-						camera_3d.attributes = CameraAttributesPractical.new()
-						camera_3d.attributes = _active_pcam_3d.attributes.duplicate()
-						_cam_attribute_assigned = true
+					if _attributes.dof_blur_far_enabled:
+						camera_3d.attributes.dof_blur_far_enabled = true
+					if _attributes.dof_blur_near_enabled:
+						camera_3d.attributes.dof_blur_near_enabled = true
 
 					if _prev_cam_exposure_min_sensitivity != _attributes.auto_exposure_min_sensitivity:
 						_cam_exposure_min_sensitivity_changed = true
@@ -629,10 +611,6 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 						camera_3d.attributes.dof_blur_near_enabled = true
 				elif _attributes is CameraAttributesPhysical:
 					_cam_attribute_type = 1
-
-					if camera_3d.attributes == null:
-						camera_3d.attributes = CameraAttributesPhysical.new()
-						camera_3d.attributes = _active_pcam_3d.attributes.duplicate()
 
 					if _prev_cam_exposure_min_exposure_value != _attributes.auto_exposure_min_exposure_value:
 						_cam_exposure_min_exposure_value_changed = true
@@ -660,17 +638,11 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 		viewfinder_update.emit(false)
 
 	if _is_2d:
-		if _active_pcam_2d.show_viewfinder_in_play:
-			_viewfinder_needed_check = true
-
 		_active_pcam_2d.set_is_active(self, true)
 		_active_pcam_2d.became_active.emit()
 		pcam_became_active.emit(_active_pcam_2d)
 		_camera_zoom = camera_2d.zoom
 	else:
-		if _active_pcam_3d.show_viewfinder_in_play:
-			_viewfinder_needed_check = true
-
 		_active_pcam_3d.set_is_active(self, true)
 		_active_pcam_3d.became_active.emit()
 		pcam_became_active.emit(_active_pcam_3d)
@@ -678,6 +650,8 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 			camera_3d.keep_aspect = _active_pcam_3d.keep_aspect
 			camera_3d.cull_mask = _active_pcam_3d.cull_mask
 			camera_3d.projection = _active_pcam_3d.projection
+
+	_check_viewfinder_in_play()
 
 	if no_previous_pcam:
 		if _is_2d:
@@ -691,7 +665,7 @@ func _assign_new_active_pcam(pcam: Node) -> void:
 		Engine.get_version_info().minor >= 3:
 			_tween_is_instant = true
 	else:
-		_tween_elapsed_time = 0
+		_tween_elapsed_time = 0.0
 
 	_check_pcam_physics()
 
@@ -809,18 +783,6 @@ func _check_pcam_physics() -> void:
 				camera_2d.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS # Prevents a warning
 			else:
 				camera_2d.process_callback = Camera2D.CAMERA2D_PROCESS_IDLE
-	else:
-		## NOTE - Only supported in Godot 4.4 or later
-		if Engine.get_version_info().major == 4 and \
-		Engine.get_version_info().minor >= 4:
-			if (get_tree().physics_interpolation or _active_pcam_3d.get_follow_target_physics_based()) and interpolation_mode != InterpolationMode.IDLE:
-				#if get_tree().physics_interpolation or _active_pcam_3d.get_follow_target_physics_based():
-				_follow_target_physics_based = true
-				camera_3d.reset_physics_interpolation()
-				camera_3d.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
-			else:
-				_follow_target_physics_based = false
-				camera_3d.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 
 
 ## TODO - For 0.8 release
@@ -842,13 +804,11 @@ func _check_pcam_physics() -> void:
 
 
 func _process(delta: float) -> void:
-	if _active_pcam_missing: return
-
-	if not _follow_target_physics_based: _tween_follow_checker(delta)
-
+	if _is_2d or _active_pcam_missing: return
+	_tween_follow_checker(delta)
 
 func _physics_process(delta: float) -> void:
-	if _active_pcam_missing or not _follow_target_physics_based: return
+	if not _is_2d or _active_pcam_missing: return
 	_tween_follow_checker(delta)
 
 
@@ -911,10 +871,6 @@ func _pcam_follow(_delta: float) -> void:
 	else:
 		camera_3d.global_transform = _active_pcam_3d_glob_transform
 
-	if _viewfinder_needed_check:
-		_show_viewfinder_in_play()
-		_viewfinder_needed_check = false
-
 	if Engine.is_editor_hint():
 		if not _is_2d:
 			# TODO - Signal-based solution pending merge of: https://github.com/godotengine/godot/pull/99729
@@ -937,26 +893,21 @@ func _noise_emitted_3d(noise_output: Transform3D) -> void:
 
 
 func _camera_3d_resource_changed() -> void:
-	if _active_pcam_3d.camera_3d_resource:
-		if Engine.is_editor_hint():
-			if not Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.is_connected(_camera_3d_edited):
-				Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.connect(_camera_3d_edited)
-		camera_3d.keep_aspect = _active_pcam_3d.keep_aspect
-		camera_3d.cull_mask = _active_pcam_3d.cull_mask
-		camera_3d.h_offset = _active_pcam_3d.h_offset
-		camera_3d.v_offset = _active_pcam_3d.v_offset
-		camera_3d.projection = _active_pcam_3d.projection
-		camera_3d.fov = _active_pcam_3d.fov
-		camera_3d.size = _active_pcam_3d.size
-		camera_3d.frustum_offset = _active_pcam_3d.frustum_offset
-		camera_3d.near = _active_pcam_3d.near
-		camera_3d.far = _active_pcam_3d.far
-	else:
-		if Engine.is_editor_hint():
-			if Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.is_connected(_camera_3d_edited):
-				Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.disconnect(_camera_3d_edited)
+	if Engine.is_editor_hint():
+		if not Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.is_connected(_camera_3d_edited):
+			Engine.get_singleton(&"EditorInterface").get_inspector().property_edited.connect(_camera_3d_edited)
+	camera_3d.keep_aspect = _active_pcam_3d.keep_aspect
+	camera_3d.cull_mask = _active_pcam_3d.cull_mask
+	camera_3d.h_offset = _active_pcam_3d.h_offset
+	camera_3d.v_offset = _active_pcam_3d.v_offset
+	camera_3d.projection = _active_pcam_3d.projection
+	camera_3d.fov = _active_pcam_3d.fov
+	camera_3d.size = _active_pcam_3d.size
+	camera_3d.frustum_offset = _active_pcam_3d.frustum_offset
+	camera_3d.near = _active_pcam_3d.near
+	camera_3d.far = _active_pcam_3d.far
 
-func _camera_3d_edited(value: String) -> void:
+func _camera_3d_edited(value: StringName) -> void:
 	if not Engine.get_singleton(&"EditorInterface").get_inspector().get_edited_object() == camera_3d: return
 	camera_3d.set(value, _active_pcam_3d.camera_3d_resource.get(value))
 	push_warning("Camera3D properties are being overridden by ", _active_pcam_3d.name, "'s Camera3DResource")
@@ -1026,8 +977,21 @@ func _pcam_tween(delta: float) -> void:
 				if _cam_auto_exposure_speed_changed:
 					camera_3d.attributes.auto_exposure_speed = \
 						_tween_interpolate_value(
-						_prev_cam_auto_exposure_scale,
-						_active_pcam_3d.attributes.auto_exposure_scale,
+						_prev_cam_auto_exposure_speed,
+						_active_pcam_3d.attributes.auto_exposure_speed,
+					)
+
+			if _cam_exposure_multiplier_changed:
+				camera_3d.attributes.exposure_multiplier = \
+					_tween_interpolate_value(
+						_prev_cam_exposure_multiplier,
+						_active_pcam_3d.attributes.exposure_multiplier,
+					)
+			if _cam_exposure_sensitivity_changed:
+				camera_3d.attributes.exposure_sensitivity = \
+					_tween_interpolate_value(
+						_prev_cam_exposure_sensitivity,
+						_active_pcam_3d.attributes.exposure_sensitivity,
 					)
 
 			if _cam_attribute_type == 0: # CameraAttributePractical
@@ -1075,7 +1039,7 @@ func _pcam_tween(delta: float) -> void:
 							_active_pcam_3d.attributes.dof_blur_near_transition,
 						)
 			elif _cam_attribute_type == 1: # CameraAttributePhysical
-				if _cam_dof_blur_near_transition_changed:
+				if _cam_exposure_max_exposure_value_changed:
 					camera_3d.attributes.auto_exposure_max_exposure_value = \
 						_tween_interpolate_value(
 							_prev_cam_exposure_max_exposure_value,
@@ -1108,7 +1072,7 @@ func _pcam_tween(delta: float) -> void:
 				if _cam_frustum_near_changed:
 					camera_3d.attributes.frustum_near = \
 						_tween_interpolate_value(
-							_prev_cam_frustum_far,
+							_prev_cam_frustum_near,
 							_active_pcam_3d.attributes.frustum_near,
 						)
 				if _cam_frustum_focal_length_changed:
@@ -1187,7 +1151,7 @@ func _pcam_tween(delta: float) -> void:
 	if _tween_elapsed_time < _tween_duration: return
 
 	_trigger_pcam_tween = false
-	_tween_elapsed_time = 0
+	_tween_elapsed_time = 0.0
 	viewfinder_update.emit(true)
 
 	if _is_2d:
@@ -1197,7 +1161,7 @@ func _pcam_tween(delta: float) -> void:
 		if Engine.is_editor_hint():
 			_active_pcam_2d.queue_redraw()
 	else:
-		if _active_pcam_3d.camera_3d_resource and _active_pcam_3d.attributes != null:
+		if _active_pcam_3d.attributes != null:
 			if _cam_attribute_type == 0:
 				if not _active_pcam_3d.attributes.dof_blur_far_enabled:
 					camera_3d.attributes.dof_blur_far_enabled = false
@@ -1227,32 +1191,35 @@ func _tween_interpolate_value(from: Variant, to: Variant) -> Variant:
 	)
 
 
-func _show_viewfinder_in_play() -> void:
+func _check_viewfinder_in_play() -> void:
 	# Don't show the viewfinder in the actual editor or project builds
-	if Engine.is_editor_hint() or !OS.has_feature("editor"): return
+	if Engine.is_editor_hint() or not OS.has_feature("editor"): return
 
 	# Default the viewfinder node to be hidden
-	if is_instance_valid(_viewfinder_node):
-		_viewfinder_node.visible = false
+	if is_instance_valid(_phantom_camera_manager.get_viewfinder()):
+		_phantom_camera_manager.get_viewfinder().visible = false
 
 	if _is_2d:
 		if not _active_pcam_2d.show_viewfinder_in_play: return
 		if _active_pcam_2d.follow_mode != _active_pcam_2d.FollowMode.FRAMED: return
 	else:
 		if not _active_pcam_3d.show_viewfinder_in_play: return
-		if _active_pcam_3d.follow_mode != _active_pcam_2d.FollowMode.FRAMED: return
+		if _active_pcam_3d.follow_mode != _active_pcam_3d.FollowMode.FRAMED: return
 
-	var canvas_layer: CanvasLayer = CanvasLayer.new()
-	get_tree().get_root().add_child(canvas_layer)
+	if not _canvas_layer:
+		_canvas_layer = CanvasLayer.new()
+		_canvas_layer.name = "PhantomCameraViewfinder"
+		get_tree().get_root().add_child(_canvas_layer)
 
 	# Instantiate the viewfinder scene if it isn't already
-	if not is_instance_valid(_viewfinder_node):
-		var _viewfinder_scene := load("res://addons/phantom_camera/panel/viewfinder/viewfinder_panel.tscn")
-		_viewfinder_node = _viewfinder_scene.instantiate()
-		canvas_layer.add_child(_viewfinder_node)
+	if not is_instance_valid(_phantom_camera_manager.get_viewfinder()):
+		var _viewfinder_scene: PackedScene = load("res://addons/phantom_camera/panel/viewfinder/viewfinder_panel.tscn")
+		_phantom_camera_manager.set_viewfinder(self, _viewfinder_scene.instantiate())
+		_canvas_layer.add_child(_phantom_camera_manager.get_viewfinder())
+#		_phantom_camera_manager.viewfinder = _viewfinder_node
 
-	_viewfinder_node.visible = true
-	_viewfinder_node.update_dead_zone()
+	_phantom_camera_manager.get_viewfinder().visible = true
+	_phantom_camera_manager.get_viewfinder().update_dead_zone()
 
 
 func _update_limit_2d(side: int, limit: int) -> void:
@@ -1266,6 +1233,8 @@ func _draw_limit_2d(enabled: bool) -> void:
 ## Called when a [param PhantomCamera] is added to the scene.[br]
 ## [b]Note:[/b] This can only be called internally from a [param PhantomCamera] node.
 func _pcam_added_to_scene(pcam: Node) -> void:
+	_assign_default_third_person_shape(pcam)
+
 	if not pcam.is_node_ready(): await pcam.ready
 	_check_pcam_priority(pcam)
 
@@ -1325,6 +1294,31 @@ func _set_layer(current_layers: int, layer_number: int, value: bool) -> int:
 
 	return mask
 
+
+func _assign_default_third_person_shape(pcam: Node) -> void:
+	if _is_2d or Engine.is_editor_hint(): return
+	if pcam.follow_mode != pcam.FollowMode.THIRD_PERSON: return
+	if pcam.has_third_person_shape(): return
+
+	# Assigns a default shape to ShapeCast3D node if none is supplied
+	var pyramid_shape_data = Engine.get_singleton(&"PhysicsServer3D").call("shape_get_data",
+			camera_3d.get_pyramid_shape_rid()
+	)
+
+	# Scale up the pyramid shape to avoid clipping issues
+	var expanded_points := PackedVector3Array()
+	for point in pyramid_shape_data:
+		var expanded_point := Vector3(
+				point.x + (0.02 if point.x >= 0 else -0.02),
+				point.y + (0.02 if point.y >= 0 else -0.02),
+				point.z + (0.02 if point.z >= 0 else -0.02)
+		)
+		expanded_points.append(expanded_point)
+
+	var shape = ClassDB.instantiate(&"ConvexPolygonShape3D")
+	shape.points = expanded_points
+	pcam.shape = shape
+
 #endregion
 
 #region Public Functions
@@ -1335,9 +1329,11 @@ func pcam_priority_updated(pcam: Node) -> void:
 
 	if Engine.is_editor_hint():
 		if _is_2d:
+			if not _active_pcam_2d: return
 			if _active_pcam_2d.priority_override: return
 			if not is_instance_valid(_active_pcam_2d): return
 		else:
+			if not _active_pcam_3d: return
 			if _active_pcam_3d.priority_override: return
 			if not is_instance_valid(_active_pcam_3d): return
 
@@ -1345,7 +1341,7 @@ func pcam_priority_updated(pcam: Node) -> void:
 	if pcam == _active_pcam_2d or pcam == _active_pcam_3d:
 		## If PCam Node has become invisible / disabled
 		if not pcam.visible:
-			refresh_pcam_list_priorty()
+			refresh_pcam_list_priority()
 		## If currently active PCam has a reduced Priority
 		elif pcam.priority < _active_pcam_priority:
 			_active_pcam_priority = pcam.priority
@@ -1366,8 +1362,7 @@ func pcam_priority_updated(pcam: Node) -> void:
 			pcam.set_tween_skip(self, false)
 
 
-## Updates the viewfinder when a [param PhantomCamera] has its
-## [param priority_ovrride] enabled.[br]
+## Updates the viewfinder when a [param PhantomCamera] has its [param priority_override] enabled.[br]
 ## [b]Note:[/b] This only affects the editor.
 func _pcam_priority_override(pcam: Node, should_override: bool) -> void:
 	if not Engine.is_editor_hint(): return
@@ -1389,7 +1384,7 @@ func _pcam_priority_override(pcam: Node, should_override: bool) -> void:
 
 
 ## Updates the viewfinder when a [param PhantomCamera] has its
-## [param priority_ovrride] disabled.[br]
+## [param priority_override] disabled.[br]
 ## [b]Note:[/b] This only affects the editor.
 func pcam_priority_override_disabled() -> void:
 	viewfinder_update.emit(false)
@@ -1413,7 +1408,7 @@ func get_trigger_pcam_tween() -> bool:
 
 ## Refreshes the [param PhantomCamera] list and checks for the highest priority. [br]
 ## [b]Note:[/b] This should [b]not[/b] be necessary to call manually.
-func refresh_pcam_list_priorty() -> void:
+func refresh_pcam_list_priority() -> void:
 	_active_pcam_priority = -1
 	_find_pcam_with_highest_priority()
 
@@ -1461,5 +1456,8 @@ func set_host_layers_value(layer: int, value: bool) -> void:
 ## Returns the [member host_layers] value.
 func get_host_layers() -> int:
 	return host_layers
+
+func is_physics_based() -> bool:
+	return _follow_target_physics_based
 
 #endregion

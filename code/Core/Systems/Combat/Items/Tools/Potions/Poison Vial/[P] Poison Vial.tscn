@@ -5,8 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://boggllc67txtg" path="res://Core/Systems/Combat/Items/Tools/Potions/Poison Vial/Art/poison-vial.png" id="3_nipy0"]
 [ext_resource type="PackedScene" uid="uid://dh86htrmpu0mq" path="res://Core/Objects/Data/InteractArea.tscn" id="4_qp6t2"]
 
-
-
 [sub_resource type="Animation" id="Animation_qqgpw"]
 resource_name = "hover"
 length = 2.0
@@ -44,12 +42,12 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_1tcku"]
 radius = 7.00071
 
-[node name="[P] Poison Vial" type="Node2D"]
+[node name="[P] Poison Vial" type="Node2D" unique_id=2136574576]
 scale = Vector2(2, 2)
 script = ExtResource("1_drjgp")
 data = ExtResource("2_o1npv")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=122389484]
 texture_filter = 1
 position = Vector2(0, 4.76837e-07)
 texture = ExtResource("3_nipy0")
@@ -70,16 +68,14 @@ metadata/_aseprite_wizard_config_ = {
 "source": "res://Interactables/Items/Tools/Data/Healing/Art/small_jar.aseprite"
 }
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ujd57")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1323137537]
+libraries/ = SubResource("AnimationLibrary_ujd57")
 
-[node name="InteractArea" parent="." instance=ExtResource("4_qp6t2")]
+[node name="InteractArea" parent="." unique_id=1949359429 instance=ExtResource("4_qp6t2")]
 scale = Vector2(2, 2)
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1999076630]
 shape = SubResource("CircleShape2D_1tcku")
 
 [connection signal="area_entered" from="InteractArea" to="." method="_on_interact_area_area_entered"]

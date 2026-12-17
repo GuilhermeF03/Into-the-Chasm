@@ -13,7 +13,7 @@
 [![Discord](https://img.shields.io/discord/1185664967379267774?logo=discord&link=https%3A%2F%2Fdiscord.gg%2FN5MGC95GpP)](https://discord.gg/N5MGC95GpP)
 [![Mastodon Follow](https://img.shields.io/mastodon/follow/109346796150895359?domain=https%3A%2F%2Fmastodon.gamedev.place)](https://mastodon.gamedev.place/@limbo)
 
->**Supported Godot Engine:**  **4.4 - 4.5**
+>**Supported Godot Engine:**  **4.8**
 > *(see below for older versions)*
 
 
@@ -54,10 +54,14 @@ Behavior Trees are powerful hierarchical structures used to model and control th
 
 | Plugin Version           | GDExtension/AssetLib   | Module    |
 |--------------------------|------------------------|-----------|
-| `1.5.x` releases         | Godot 4.4 or later     | Godot 4.5 |
-| `1.4.x` releases         | Godot 4.4 or later     | Godot 4.4 |
-| `1.2.0`-`1.3.x` releases | Godot 4.3 or later     | Godot 4.3 |
-| `1.1.x` releases         | Godot 4.2 or later     | Godot 4.2 |
+| `1.9.x` releases         | Godot 4.8 or higher    | Godot 4.8 |
+| `1.8.x` releases         | Godot 4.6 or higher    | Godot 4.7 |
+| `1.7.x` releases         | Godot 4.6 or higher    | Godot 4.6 |
+| `1.6.x` releases         | Godot 4.4, 4.5, 4.6    | Godot 4.6 |
+| `1.5.x` releases         | Godot 4.4, 4.5         | Godot 4.5 |
+| `1.4.x` releases         | Godot 4.4, 4.5         | Godot 4.4 |
+| `1.2.0`-`1.3.x` releases | Godot 4.3              | Godot 4.3 |
+| `1.1.x` releases         | Godot 4.2              | Godot 4.2 |
 
 ## Features
 
@@ -116,8 +120,8 @@ LimboAI can be used as either a C++ module or as a GDExtension shared library. G
 
 #### For GDExtension
 
-- You'll need SCons build tool and a C++ compiler. See also [Compiling](https://docs.godotengine.org/en/stable/contributing/development/compiling/index.html).
-- Run `scons target=editor` to build the plugin library for your current platform.
+- You'll need SCons build tool and a C++ compiler. See also [Compiling](https://docs.godotengine.org/en/stable/engine_details/development/compiling/index.html).
+- Run `scons target=editor api_version=4.8` to build the plugin library for your current platform.
   - SCons will automatically clone the godot-cpp/ repository if it doesn't already exist in the `limboai/godot-cpp` directory.
   - By default, built targets are placed in the demo project: `demo/addons/limboai/bin/`
 - Check `scons -h` for other options and targets.

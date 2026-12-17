@@ -1,23 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://bhtu6mlwmthqo"]
+[gd_scene format=3 uid="uid://bhtu6mlwmthqo"]
 
-[ext_resource type="Script" path="res://addons/AsepriteWizard/interface/imports_manager/tree_selection_multiple_items.gd" id="1_beamo"]
+[ext_resource type="Script" uid="uid://dfgekxc7w6oqv" path="res://addons/AsepriteWizard/interface/imports_manager/tree_selection_multiple_items.gd" id="1_beamo"]
 
-[node name="multiple_items" type="VBoxContainer"]
+[node name="multiple_items" type="VBoxContainer" unique_id=133429804]
 visible = false
 size_flags_vertical = 3
 script = ExtResource("1_beamo")
 
-[node name="message" type="Label" parent="."]
+[node name="message" type="Label" parent="." unique_id=852152742]
 layout_mode = 2
 size_flags_vertical = 6
 text = "Multiple items selected
 "
 horizontal_alignment = 1
 
-[node name="buttons" type="HFlowContainer" parent="."]
+[node name="buttons" type="HFlowContainer" parent="." unique_id=1238190523]
 layout_mode = 2
 
-[node name="import_selected" type="Button" parent="buttons"]
+[node name="import_selected" type="Button" parent="buttons" unique_id=1128039046]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Re-Import all"

@@ -1,8 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bqvwfgydvhikh"]
+[gd_scene format=3 uid="uid://bqvwfgydvhikh"]
 
 [ext_resource type="Script" uid="uid://crdhg12mnglxj" path="res://Core/Autoloads/Input/InputManager.gd" id="1_88c5v"]
 
-
-
-[node name="InputManager" type="Node2D"]
+[node name="InputManager" type="Node2D" unique_id=687078597]
 script = ExtResource("1_88c5v")

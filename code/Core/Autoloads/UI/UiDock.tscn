@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://cvdk27u0hk664"]
+[gd_scene format=3 uid="uid://cvdk27u0hk664"]
 
 [ext_resource type="Script" uid="uid://qsq28ks4f0ew" path="res://Core/Autoloads/UI/UiDock.gd" id="1_rawhj"]
 [ext_resource type="Texture2D" uid="uid://e73uv0hphi1k" path="res://Core/Autoloads/UI/Art/ui_dock.png" id="2_qfy5p"]
 
-[node name="UiDock" type="MarginContainer"]
+[node name="UiDock" type="MarginContainer" unique_id=1919709298]
 custom_minimum_size = Vector2(96, 96)
 anchors_preset = 8
 anchor_left = 0.5
@@ -21,7 +21,7 @@ size_flags_vertical = 6
 mouse_filter = 2
 script = ExtResource("1_rawhj")
 
-[node name="DockRect" type="NinePatchRect" parent="."]
+[node name="DockRect" type="NinePatchRect" parent="." unique_id=638251233]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("2_qfy5p")
@@ -31,7 +31,7 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="ContentMargin" type="MarginContainer" parent="."]
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=1192961828]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16

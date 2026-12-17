@@ -1,9 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cp13unruyqdv3"]
+[gd_scene format=3 uid="uid://cp13unruyqdv3"]
 
 [ext_resource type="Script" uid="uid://c6vxa5issmpsv" path="res://Core/Levels/Procedural/Meta/Room/Room.gd" id="1_rs1fr"]
 
-
-
-
-[node name="Room" type="Node2D"]
+[node name="Room" type="Node2D" unique_id=724990015]
 script = ExtResource("1_rs1fr")

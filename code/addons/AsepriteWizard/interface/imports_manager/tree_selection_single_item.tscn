@@ -1,151 +1,151 @@
-[gd_scene load_steps=3 format=3 uid="uid://dnlk2yep7teea"]
+[gd_scene format=3 uid="uid://dnlk2yep7teea"]
 
-[ext_resource type="Script" path="res://addons/AsepriteWizard/interface/imports_manager/tree_selection_single_item.gd" id="1_bb3ui"]
+[ext_resource type="Script" uid="uid://b5wy31mp5xpn8" path="res://addons/AsepriteWizard/interface/imports_manager/tree_selection_single_item.gd" id="1_bb3ui"]
 [ext_resource type="PackedScene" uid="uid://c1l0bk12iwln3" path="res://addons/AsepriteWizard/interface/shared/tree/inline_warning_panel.tscn" id="2_weuqf"]
 
-[node name="single_item" type="VBoxContainer"]
+[node name="single_item" type="VBoxContainer" unique_id=64981787]
 visible = false
 script = ExtResource("1_bb3ui")
 
-[node name="GridContainer" type="GridContainer" parent="."]
+[node name="GridContainer" type="GridContainer" parent="." unique_id=483670984]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 10
 columns = 2
 
-[node name="type_label" type="Label" parent="GridContainer"]
+[node name="type_label" type="Label" parent="GridContainer" unique_id=118192504]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Type"
 
-[node name="type_value" type="Label" parent="GridContainer"]
+[node name="type_value" type="Label" parent="GridContainer" unique_id=1646432999]
 layout_mode = 2
 text = "-"
 
-[node name="name_label" type="Label" parent="GridContainer"]
+[node name="name_label" type="Label" parent="GridContainer" unique_id=394723362]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Name"
 
-[node name="name_value" type="Label" parent="GridContainer"]
+[node name="name_value" type="Label" parent="GridContainer" unique_id=449194580]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 autowrap_mode = 2
 
-[node name="path_label" type="Label" parent="GridContainer"]
+[node name="path_label" type="Label" parent="GridContainer" unique_id=1098965120]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Path"
 
-[node name="path_value" type="Label" parent="GridContainer"]
+[node name="path_value" type="Label" parent="GridContainer" unique_id=205046416]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 autowrap_mode = 1
 
-[node name="HSeparator" type="HSeparator" parent="GridContainer"]
+[node name="HSeparator" type="HSeparator" parent="GridContainer" unique_id=1644875962]
 layout_mode = 2
 
-[node name="HSeparator2" type="HSeparator" parent="GridContainer"]
+[node name="HSeparator2" type="HSeparator" parent="GridContainer" unique_id=637044522]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="source_file_label" type="Label" parent="GridContainer"]
+[node name="source_file_label" type="Label" parent="GridContainer" unique_id=1959041613]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Aseprite File"
 
-[node name="source_file_value" type="Label" parent="GridContainer"]
+[node name="source_file_value" type="Label" parent="GridContainer" unique_id=1777784608]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 autowrap_mode = 1
 
-[node name="layer_label" type="Label" parent="GridContainer"]
+[node name="layer_label" type="Label" parent="GridContainer" unique_id=723560471]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Layer"
 
-[node name="layer_value" type="Label" parent="GridContainer"]
+[node name="layer_value" type="Label" parent="GridContainer" unique_id=105267172]
 layout_mode = 2
 text = "-"
 
-[node name="slice_label" type="Label" parent="GridContainer"]
+[node name="slice_label" type="Label" parent="GridContainer" unique_id=646993412]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Slice"
 
-[node name="slice_value" type="Label" parent="GridContainer"]
+[node name="slice_value" type="Label" parent="GridContainer" unique_id=1839065880]
 layout_mode = 2
 text = "-"
 
-[node name="o_folder_label" type="Label" parent="GridContainer"]
+[node name="o_folder_label" type="Label" parent="GridContainer" unique_id=1373567890]
 visible = false
 layout_mode = 2
 size_flags_vertical = 0
 text = "Output folder"
 
-[node name="o_folder_value" type="Label" parent="GridContainer"]
+[node name="o_folder_value" type="Label" parent="GridContainer" unique_id=556086737]
 visible = false
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "-"
 
-[node name="o_name_label" type="Label" parent="GridContainer"]
+[node name="o_name_label" type="Label" parent="GridContainer" unique_id=649235981]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Spritesheet name"
 
-[node name="o_name_value" type="Label" parent="GridContainer"]
+[node name="o_name_value" type="Label" parent="GridContainer" unique_id=323154441]
 layout_mode = 2
 text = "-"
 
-[node name="source_changed_warning" parent="." instance=ExtResource("2_weuqf")]
+[node name="source_changed_warning" parent="." unique_id=1736645309 instance=ExtResource("2_weuqf")]
 layout_mode = 2
 
-[node name="resource_buttons" type="HFlowContainer" parent="."]
+[node name="resource_buttons" type="HFlowContainer" parent="." unique_id=1094886964]
 visible = false
 layout_mode = 2
 
-[node name="import" type="Button" parent="resource_buttons"]
+[node name="import" type="Button" parent="resource_buttons" unique_id=440262420]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Re-Import"
 
-[node name="open_scene" type="Button" parent="resource_buttons"]
+[node name="open_scene" type="Button" parent="resource_buttons" unique_id=1048862488]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Open Scene"
 
-[node name="scene_buttons" type="HFlowContainer" parent="."]
+[node name="scene_buttons" type="HFlowContainer" parent="." unique_id=613993797]
 visible = false
 layout_mode = 2
 
-[node name="import_all" type="Button" parent="scene_buttons"]
+[node name="import_all" type="Button" parent="scene_buttons" unique_id=355436528]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Re-Import all"
 
-[node name="open_scene" type="Button" parent="scene_buttons"]
+[node name="open_scene" type="Button" parent="scene_buttons" unique_id=1094909415]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Open Scene"
 
-[node name="dir_buttons" type="HFlowContainer" parent="."]
+[node name="dir_buttons" type="HFlowContainer" parent="." unique_id=1458487929]
 visible = false
 layout_mode = 2
 
-[node name="import_all" type="Button" parent="dir_buttons"]
+[node name="import_all" type="Button" parent="dir_buttons" unique_id=1408603615]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Re-Import all"
 
-[node name="show_dir_in_fs" type="Button" parent="dir_buttons"]
+[node name="show_dir_in_fs" type="Button" parent="dir_buttons" unique_id=2140597154]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Show In FileSystem"

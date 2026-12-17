@@ -1,6 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://uxm7b02wry10"]
+[gd_scene format=3 uid="uid://uxm7b02wry10"]
 
-[ext_resource type="Script" path="res://addons/AsepriteWizard/interface/docks/dock_fields.gd" id="1_f3w00"]
+[ext_resource type="Script" uid="uid://bntkk70ox4r50" path="res://addons/AsepriteWizard/interface/docks/dock_fields.gd" id="1_f3w00"]
 [ext_resource type="PackedScene" uid="uid://x1f1t87m582u" path="res://addons/AsepriteWizard/interface/shared/animation_player_drop_button.tscn" id="1_gh7xg"]
 [ext_resource type="PackedScene" uid="uid://dj1uo3blocr8e" path="res://addons/AsepriteWizard/interface/shared/source_drop_button.tscn" id="1_y4qrm"]
 [ext_resource type="PackedScene" uid="uid://cwvgnm3o7eed2" path="res://addons/AsepriteWizard/interface/shared/dir_drop_button.tscn" id="2_pypqg"]
@@ -19,7 +19,7 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gu58o"]
-bg_color = Color(0.53, 0.67, 0.89, 0.2)
+bg_color = Color(0.239, 0.682, 0.914, 0.2)
 border_width_left = 10
 border_color = Color(0.8, 0.8, 0.8, 0)
 corner_radius_top_left = 5
@@ -27,19 +27,11 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="Image" id="Image_r8qc8"]
-data = {
-"data": PackedByteArray(255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 231, 255, 94, 94, 54, 255, 94, 94, 57, 255, 93, 93, 233, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 231, 255, 94, 94, 54, 255, 94, 94, 57, 255, 93, 93, 233, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 93, 93, 233, 255, 93, 93, 232, 255, 93, 93, 41, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 93, 93, 233, 255, 93, 93, 232, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 44, 255, 255, 255, 0, 255, 97, 97, 42, 255, 97, 97, 42, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 44, 255, 255, 255, 0, 255, 97, 97, 42, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 235, 255, 94, 94, 234, 255, 95, 95, 43, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 235, 255, 94, 94, 234, 255, 95, 95, 43, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 235, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 233, 255, 95, 95, 59, 255, 96, 96, 61, 255, 93, 93, 235, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 233, 255, 95, 95, 59, 255, 96, 96, 61, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
+[sub_resource type="DPITexture" id="DPITexture_qog2w"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
+"
 
-[sub_resource type="ImageTexture" id="ImageTexture_wd1ne"]
-image = SubResource("Image_r8qc8")
-
-[sub_resource type="Image" id="Image_mnqfn"]
+[sub_resource type="Image" id="Image_bfypj"]
 data = {
 "data": PackedByteArray(255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 231, 255, 94, 94, 54, 255, 94, 94, 57, 255, 93, 93, 233, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 231, 255, 94, 94, 54, 255, 94, 94, 57, 255, 93, 93, 233, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 93, 93, 233, 255, 93, 93, 232, 255, 93, 93, 41, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 93, 93, 233, 255, 93, 93, 232, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 44, 255, 255, 255, 0, 255, 97, 97, 42, 255, 97, 97, 42, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 44, 255, 255, 255, 0, 255, 97, 97, 42, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 235, 255, 94, 94, 234, 255, 95, 95, 43, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 235, 255, 94, 94, 234, 255, 95, 95, 43, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 235, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 233, 255, 95, 95, 59, 255, 96, 96, 61, 255, 93, 93, 235, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 233, 255, 95, 95, 59, 255, 96, 96, 61, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0),
 "format": "RGBA8",
@@ -49,412 +41,414 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_qqpl1"]
-image = SubResource("Image_mnqfn")
+image = SubResource("Image_bfypj")
 
-[node name="dock_fields" type="MarginContainer"]
+[node name="dock_fields" type="MarginContainer" unique_id=1015819082]
 script = ExtResource("1_f3w00")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1205993333]
 layout_mode = 2
 
-[node name="title" type="Button" parent="VBoxContainer"]
+[node name="title" type="Button" parent="VBoxContainer" unique_id=1105027092]
 layout_mode = 2
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_ptlkd")
 button_mask = 0
 text = "Aseprite"
 
-[node name="fields_changed_warning" type="PanelContainer" parent="VBoxContainer"]
+[node name="fields_changed_warning" type="PanelContainer" parent="VBoxContainer" unique_id=222886216]
 visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gu58o")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/fields_changed_warning"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/fields_changed_warning" unique_id=1262141417]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/fields_changed_warning/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/fields_changed_warning/MarginContainer" unique_id=1132640876]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer" unique_id=963287029]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Icon" type="TextureRect" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1077094112]
 modulate = Color(1, 1, 1, 0.486275)
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
-texture = SubResource("ImageTexture_wd1ne")
+texture = SubResource("DPITexture_qog2w")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1711721674]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Configuration changed since last import"
 autowrap_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer" unique_id=1616141391]
 layout_mode = 2
 theme_override_constants/margin_bottom = 4
 
-[node name="Button" type="Button" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer/MarginContainer"]
+[node name="Button" type="Button" parent="VBoxContainer/fields_changed_warning/MarginContainer/VBoxContainer/MarginContainer" unique_id=1159429643]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Revert Changes"
 
-[node name="section_title" type="PanelContainer" parent="VBoxContainer"]
+[node name="section_title" type="PanelContainer" parent="VBoxContainer" unique_id=706166018]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/section_title"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/section_title" unique_id=41711090]
 layout_mode = 2
 alignment = 1
 
-[node name="icon" type="TextureRect" parent="VBoxContainer/section_title/HBoxContainer"]
+[node name="icon" type="TextureRect" parent="VBoxContainer/section_title/HBoxContainer" unique_id=504194662]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 
-[node name="title" type="Label" parent="VBoxContainer/section_title/HBoxContainer"]
+[node name="title" type="Label" parent="VBoxContainer/section_title/HBoxContainer" unique_id=890500248]
 layout_mode = 2
 text = "Aseprite"
 horizontal_alignment = 1
 
-[node name="modes" type="HBoxContainer" parent="VBoxContainer"]
+[node name="modes" type="HBoxContainer" parent="VBoxContainer" unique_id=787222827]
 layout_mode = 2
 tooltip_text = "Import mode.
 Animation mode (default): set spritesheet as texture and imports animations to the selected AnimationPlayer.
 Image mode: Import only first frame and set as texture."
 
-[node name="Label" type="Label" parent="VBoxContainer/modes"]
+[node name="Label" type="Label" parent="VBoxContainer/modes" unique_id=183095631]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Mode"
 
-[node name="options" type="OptionButton" parent="VBoxContainer/modes"]
+[node name="options" type="OptionButton" parent="VBoxContainer/modes" unique_id=321644134]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 selected = 0
 item_count = 2
 popup/item_0/text = "Animation"
+popup/item_0/id = 0
 popup/item_1/text = "Image"
 popup/item_1/id = 1
 
-[node name="animation_player" type="HBoxContainer" parent="VBoxContainer" groups=["aw_animation_player_only"]]
+[node name="animation_player" type="HBoxContainer" parent="VBoxContainer" unique_id=1460729560 groups=["aw_animation_player_only"]]
 layout_mode = 2
 tooltip_text = "AnimationPlayer  node where animations should be added to."
 
-[node name="Label" type="Label" parent="VBoxContainer/animation_player"]
+[node name="Label" type="Label" parent="VBoxContainer/animation_player" unique_id=595657915]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "AnimationPlayer"
 
-[node name="options" parent="VBoxContainer/animation_player" instance=ExtResource("1_gh7xg")]
+[node name="options" parent="VBoxContainer/animation_player" unique_id=1135424922 instance=ExtResource("1_gh7xg")]
 layout_mode = 2
 
-[node name="source" type="HBoxContainer" parent="VBoxContainer"]
+[node name="source" type="HBoxContainer" parent="VBoxContainer" unique_id=200281586]
 layout_mode = 2
 tooltip_text = "Location of the Aseprite (*.ase, *.aseprite)  source file."
 
-[node name="Label" type="Label" parent="VBoxContainer/source"]
+[node name="Label" type="Label" parent="VBoxContainer/source" unique_id=693278486]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Aseprite File"
 
-[node name="button" parent="VBoxContainer/source" instance=ExtResource("1_y4qrm")]
+[node name="button" parent="VBoxContainer/source" unique_id=1451691886 instance=ExtResource("1_y4qrm")]
 layout_mode = 2
 
-[node name="source_changed_warning" type="PanelContainer" parent="VBoxContainer"]
+[node name="source_changed_warning" type="PanelContainer" parent="VBoxContainer" unique_id=1375934853]
 visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gu58o")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/source_changed_warning"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/source_changed_warning" unique_id=1425469644]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/source_changed_warning/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/source_changed_warning/MarginContainer" unique_id=976830507]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="VBoxContainer/source_changed_warning/MarginContainer/HBoxContainer"]
+[node name="Icon" type="TextureRect" parent="VBoxContainer/source_changed_warning/MarginContainer/HBoxContainer" unique_id=1024614865]
 modulate = Color(1, 1, 1, 0.486275)
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
-texture = SubResource("ImageTexture_wd1ne")
+texture = SubResource("DPITexture_qog2w")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer/source_changed_warning/MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/source_changed_warning/MarginContainer/HBoxContainer" unique_id=460650184]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Source file changed since last import"
 autowrap_mode = 2
 
-[node name="extra" type="MarginContainer" parent="VBoxContainer"]
+[node name="extra" type="MarginContainer" parent="VBoxContainer" unique_id=2082809569]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 
-[node name="sections" type="VBoxContainer" parent="VBoxContainer/extra"]
+[node name="sections" type="VBoxContainer" parent="VBoxContainer/extra" unique_id=907623287]
 layout_mode = 2
 
-[node name="layers" type="VBoxContainer" parent="VBoxContainer/extra/sections"]
+[node name="layers" type="VBoxContainer" parent="VBoxContainer/extra/sections" unique_id=922386677]
 layout_mode = 2
 
-[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/layers"]
+[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/layers" unique_id=1096012025]
 layout_mode = 2
 focus_mode = 0
 text = "Layers"
 icon = SubResource("ImageTexture_qqpl1")
 alignment = 0
 
-[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/layers"]
+[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/layers" unique_id=1602140238]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 
-[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content"]
+[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content" unique_id=286451008]
 layout_mode = 2
 
-[node name="layer" type="HBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content/content"]
+[node name="layer" type="HBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content/content" unique_id=2147094368]
 layout_mode = 2
 tooltip_text = "Aseprite layer to be used in the animation. By default all layers are included."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/layers/section_content/content/layer"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/layers/section_content/content/layer" unique_id=595954033]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Layer"
 
-[node name="options" parent="VBoxContainer/extra/sections/layers/section_content/content/layer" instance=ExtResource("4_1c7t4")]
+[node name="options" parent="VBoxContainer/extra/sections/layers/section_content/content/layer" unique_id=2025869329 instance=ExtResource("4_1c7t4")]
 layout_mode = 2
 
-[node name="ex_pattern" type="HBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content/content"]
+[node name="ex_pattern" type="HBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content/content" unique_id=412617757]
 layout_mode = 2
 tooltip_text = "Exclude layers with name matching this pattern (regex)."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/layers/section_content/content/ex_pattern"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/layers/section_content/content/ex_pattern" unique_id=1989086243]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Exclude Pattern"
 
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/extra/sections/layers/section_content/content/ex_pattern"]
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/extra/sections/layers/section_content/content/ex_pattern" unique_id=505110672]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="visible_layers" type="HBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content/content"]
+[node name="visible_layers" type="HBoxContainer" parent="VBoxContainer/extra/sections/layers/section_content/content" unique_id=1527997270]
 layout_mode = 2
 tooltip_text = "If active, layers not visible in the source file won't be included in the final image."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/layers/section_content/content/visible_layers"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/layers/section_content/content/visible_layers" unique_id=2007262179]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Only Visible Layers"
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/layers/section_content/content/visible_layers"]
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/layers/section_content/content/visible_layers" unique_id=1122730708]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "On"
 
-[node name="slices" type="VBoxContainer" parent="VBoxContainer/extra/sections"]
+[node name="slices" type="VBoxContainer" parent="VBoxContainer/extra/sections" unique_id=482895891]
 layout_mode = 2
 
-[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/slices"]
+[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/slices" unique_id=542279359]
 layout_mode = 2
 focus_mode = 0
 text = "Slices"
 icon = SubResource("ImageTexture_qqpl1")
 alignment = 0
 
-[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/slices"]
+[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/slices" unique_id=656084032]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 
-[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/slices/section_content"]
+[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/slices/section_content" unique_id=1833835969]
 layout_mode = 2
 
-[node name="slice" type="HBoxContainer" parent="VBoxContainer/extra/sections/slices/section_content/content"]
+[node name="slice" type="HBoxContainer" parent="VBoxContainer/extra/sections/slices/section_content/content" unique_id=1519020964]
 layout_mode = 2
 tooltip_text = "Aseprite slice to be used in the animation. By default, the whole file is included."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/slices/section_content/content/slice"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/slices/section_content/content/slice" unique_id=1230615684]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Slice"
 
-[node name="options" type="OptionButton" parent="VBoxContainer/extra/sections/slices/section_content/content/slice"]
+[node name="options" type="OptionButton" parent="VBoxContainer/extra/sections/slices/section_content/content/slice" unique_id=436495106]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 selected = 0
 item_count = 1
 popup/item_0/text = "[all]"
+popup/item_0/id = 0
 
-[node name="animation" type="VBoxContainer" parent="VBoxContainer/extra/sections" groups=["aw_animation_player_only"]]
+[node name="animation" type="VBoxContainer" parent="VBoxContainer/extra/sections" unique_id=1295555327 groups=["aw_animation_player_only"]]
 layout_mode = 2
 
-[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/animation"]
+[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/animation" unique_id=1473457199]
 layout_mode = 2
 focus_mode = 0
 text = "Animation"
 icon = SubResource("ImageTexture_qqpl1")
 alignment = 0
 
-[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/animation"]
+[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/animation" unique_id=1505384158]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 
-[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/animation/section_content"]
+[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/animation/section_content" unique_id=1121672175]
 layout_mode = 2
 
-[node name="keep_length" type="HBoxContainer" parent="VBoxContainer/extra/sections/animation/section_content/content"]
+[node name="keep_length" type="HBoxContainer" parent="VBoxContainer/extra/sections/animation/section_content/content" unique_id=1349329854]
 layout_mode = 2
 tooltip_text = "When this is active the animation length won't be adjusted if other properties were added and the resulting imported animation is shorter."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/animation/section_content/content/keep_length"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/animation/section_content/content/keep_length" unique_id=1304441129]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Keep Manual Animation Length"
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/animation/section_content/content/keep_length"]
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/animation/section_content/content/keep_length" unique_id=127362420]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "On"
 
-[node name="auto_visible_track" type="HBoxContainer" parent="VBoxContainer/extra/sections/animation/section_content/content"]
+[node name="auto_visible_track" type="HBoxContainer" parent="VBoxContainer/extra/sections/animation/section_content/content" unique_id=561168770]
 layout_mode = 2
 tooltip_text = "If active on import, this node will be set as hidden in every existing animation it is not part of"
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/animation/section_content/content/auto_visible_track"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/animation/section_content/content/auto_visible_track" unique_id=858342260]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Hide When Unused"
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/animation/section_content/content/auto_visible_track"]
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/animation/section_content/content/auto_visible_track" unique_id=1239555622]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "On"
 
-[node name="animation_sf" type="VBoxContainer" parent="VBoxContainer/extra/sections"]
+[node name="animation_sf" type="VBoxContainer" parent="VBoxContainer/extra/sections" unique_id=773270754]
 layout_mode = 2
 
-[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/animation_sf"]
+[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/animation_sf" unique_id=579313840]
 layout_mode = 2
 focus_mode = 0
 text = "Animation"
 icon = SubResource("ImageTexture_qqpl1")
 alignment = 0
 
-[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/animation_sf"]
+[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/animation_sf" unique_id=81913973]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 
-[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/animation_sf/section_content"]
+[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/animation_sf/section_content" unique_id=1801655661]
 layout_mode = 2
 
-[node name="round_fps" type="HBoxContainer" parent="VBoxContainer/extra/sections/animation_sf/section_content/content"]
+[node name="round_fps" type="HBoxContainer" parent="VBoxContainer/extra/sections/animation_sf/section_content/content" unique_id=1988104316]
 layout_mode = 2
 tooltip_text = "Round FPS to the next integer number."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/animation_sf/section_content/content/round_fps"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/animation_sf/section_content/content/round_fps" unique_id=1257243778]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Round FPS"
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/animation_sf/section_content/content/round_fps"]
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/animation_sf/section_content/content/round_fps" unique_id=1149531128]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 button_pressed = true
 text = "On"
 
-[node name="output" type="VBoxContainer" parent="VBoxContainer/extra/sections"]
+[node name="output" type="VBoxContainer" parent="VBoxContainer/extra/sections" unique_id=1429012101]
 layout_mode = 2
 
-[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/output"]
+[node name="section_header" type="Button" parent="VBoxContainer/extra/sections/output" unique_id=175497805]
 layout_mode = 2
 focus_mode = 0
 text = "Output"
 icon = SubResource("ImageTexture_qqpl1")
 alignment = 0
 
-[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/output"]
+[node name="section_content" type="MarginContainer" parent="VBoxContainer/extra/sections/output" unique_id=375649752]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 
-[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/output/section_content"]
+[node name="content" type="VBoxContainer" parent="VBoxContainer/extra/sections/output/section_content" unique_id=488056762]
 layout_mode = 2
 
-[node name="embed" type="HBoxContainer" parent="VBoxContainer/extra/sections/output/section_content/content"]
+[node name="embed" type="HBoxContainer" parent="VBoxContainer/extra/sections/output/section_content/content" unique_id=1185197711]
 layout_mode = 2
 tooltip_text = "Embed texture in the SpriteFrames instead of creating an external file"
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/output/section_content/content/embed"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/output/section_content/content/embed" unique_id=1045652553]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Embed Texture"
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/output/section_content/content/embed"]
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/extra/sections/output/section_content/content/embed" unique_id=474997924]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 button_pressed = true
 text = "On"
 
-[node name="out_folder" type="HBoxContainer" parent="VBoxContainer/extra/sections/output/section_content/content"]
+[node name="out_folder" type="HBoxContainer" parent="VBoxContainer/extra/sections/output/section_content/content" unique_id=1181734126]
 visible = false
 layout_mode = 2
 tooltip_text = "Location where the spritesheet file should be saved."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/output/section_content/content/out_folder"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/output/section_content/content/out_folder" unique_id=632299600]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "Folder"
 
-[node name="button" parent="VBoxContainer/extra/sections/output/section_content/content/out_folder" instance=ExtResource("2_pypqg")]
+[node name="button" parent="VBoxContainer/extra/sections/output/section_content/content/out_folder" unique_id=1300020705 instance=ExtResource("2_pypqg")]
 layout_mode = 2
 
-[node name="out_filename" type="HBoxContainer" parent="VBoxContainer/extra/sections/output/section_content/content"]
+[node name="out_filename" type="HBoxContainer" parent="VBoxContainer/extra/sections/output/section_content/content" unique_id=756188263]
 visible = false
 layout_mode = 2
 tooltip_text = "Base filename for spritesheet. In case the layer option is used, this works as a prefix to the layer name."
 
-[node name="Label" type="Label" parent="VBoxContainer/extra/sections/output/section_content/content/out_filename"]
+[node name="Label" type="Label" parent="VBoxContainer/extra/sections/output/section_content/content/out_filename" unique_id=679830171]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 text = "File Name"
 
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/extra/sections/output/section_content/content/out_filename"]
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/extra/sections/output/section_content/content/out_filename" unique_id=1551801685]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="import" type="Button" parent="VBoxContainer"]
+[node name="import" type="Button" parent="VBoxContainer" unique_id=2015746885]
 layout_mode = 2
 text = "Import"
 
-[node name="DebounceTimer" type="Timer" parent="."]
+[node name="DebounceTimer" type="Timer" parent="." unique_id=1006442551]
 wait_time = 0.6
 one_shot = true
 

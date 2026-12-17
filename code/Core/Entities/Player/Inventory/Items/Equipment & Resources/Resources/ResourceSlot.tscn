@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://70somrqkb0mp"]
+[gd_scene format=3 uid="uid://70somrqkb0mp"]
 
 [ext_resource type="Script" uid="uid://btjunal3klmo8" path="res://Core/Entities/Player/Inventory/Items/Equipment & Resources/Resources/ResourceSlot.gd" id="1_bnmne"]
 [ext_resource type="Texture2D" uid="uid://dfebc0sobfqb6" path="res://Core/Entities/Player/Inventory/Items/Equipment & Resources/Resources/Art/resource_counter_spot.png" id="2_1yhmo"]
@@ -7,8 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b5ote6c6nj3y5" path="res://Core/Entities/Player/Inventory/Items/Stats Panel/StatsPanel.tscn" id="4_d5rg6"]
 [ext_resource type="Script" uid="uid://co0lo02vnu10n" path="res://addons/font_auto_size_labels/auto_size_rich_text_label.gd" id="5_1yhmo"]
 
-
-[node name="Resource Slot" type="AspectRatioContainer"]
+[node name="Resource Slot" type="AspectRatioContainer" unique_id=1849119876]
 offset_right = 99.0
 offset_bottom = 99.99902
 size_flags_horizontal = 3
@@ -16,7 +15,7 @@ size_flags_vertical = 3
 script = ExtResource("1_bnmne")
 type = 2
 
-[node name="Item Slot" type="TextureRect" parent="." node_paths=PackedStringArray("icon")]
+[node name="Item Slot" type="TextureRect" parent="." unique_id=821652003 node_paths=PackedStringArray("icon")]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("2_1yhmo")
@@ -45,7 +44,7 @@ metadata/_aseprite_wizard_config_ = {
 }
 metadata/_aseprite_wizard_source_file_hash_ = "438de4c03667bce903f082c24b401b6b"
 
-[node name="Container" type="MarginContainer" parent="Item Slot"]
+[node name="Container" type="MarginContainer" parent="Item Slot" unique_id=673986549]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.061000004
@@ -59,23 +58,23 @@ offset_bottom = 0.034484863
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Item Slot/Container"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Item Slot/Container" unique_id=1070915538]
 layout_mode = 2
 alignment = 1
 
-[node name="Break" type="Container" parent="Item Slot/Container/VBoxContainer"]
+[node name="Break" type="Container" parent="Item Slot/Container/VBoxContainer" unique_id=243273953]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
 
-[node name="Icon" type="TextureRect" parent="Item Slot/Container/VBoxContainer"]
+[node name="Icon" type="TextureRect" parent="Item Slot/Container/VBoxContainer" unique_id=1598447156]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_4y1fu")
 stretch_mode = 5
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Item Slot/Container/VBoxContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="Item Slot/Container/VBoxContainer" unique_id=506631992]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
@@ -92,12 +91,12 @@ _current_font_size = 16
 _editor_defaults_set = true
 metadata/_custom_type_script = "uid://co0lo02vnu10n"
 
-[node name="Break2" type="Container" parent="Item Slot/Container/VBoxContainer"]
+[node name="Break2" type="Container" parent="Item Slot/Container/VBoxContainer" unique_id=1769664786]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="Stats Panel" parent="Item Slot" instance=ExtResource("4_d5rg6")]
+[node name="Stats Panel" parent="Item Slot" unique_id=150000539 instance=ExtResource("4_d5rg6")]
 visible = false
 z_index = 1
 layout_mode = 0

@@ -1,10 +1,8 @@
-[gd_resource type="BehaviorTree" load_steps=26 format=3 uid="uid://bift3txingnfk"]
+[gd_resource type="BehaviorTree" format=3 uid="uid://bift3txingnfk"]
 
 [ext_resource type="Script" uid="uid://caw38h4uwggc1" path="res://Core/Entities/Mob/AI/Tasks/Core/get_player.gd" id="1_e536j"]
 [ext_resource type="Script" uid="uid://c7n0nk0fffpy0" path="res://Core/Entities/Mob/AI/Tasks/Attack/leap_attack.gd" id="1_mj1fs"]
 [ext_resource type="Script" uid="uid://ul1mrmhi6m5s" path="res://Core/Entities/Mob/AI/Tasks/Core/log_variable.gd" id="3_xsx8j"]
-
-
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_ydd02"]
 var/target/name = &"target"
@@ -69,8 +67,6 @@ animation_name = &"Attack"
 
 [sub_resource type="BTAction" id="BTAction_ihw5d"]
 script = ExtResource("1_mj1fs")
-target_var = &"target"
-attack_speed_var = &"attack_speed"
 TOLERANCE = 5.0
 overshoot_distance = 15.0
 

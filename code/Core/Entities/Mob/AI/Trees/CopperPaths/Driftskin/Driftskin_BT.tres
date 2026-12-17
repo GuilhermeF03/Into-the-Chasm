@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dlc06guf1no2t" path="res://Core/Entities/Mob/Copper Paths/Driftskin/AI/DriftskinSwapDirtpile.gd" id="1_sc660"]
 
-
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_042f5"]
 var/player_detected/name = &"player_detected"
 var/player_detected/type = 1
