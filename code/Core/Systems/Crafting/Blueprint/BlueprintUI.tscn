@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://bp6oygufk5gfa"]
+[gd_scene format=3 uid="uid://bp6oygufk5gfa"]
 
-[ext_resource type="Texture2D" uid="uid://cjcxbpupxepx2" path="res://Systems/Crafting/Blueprint/Art/blueprint_ui_container_front.png" id="1_b72kq"]
-[ext_resource type="Texture2D" uid="uid://c84c0vwjjktic" path="res://Systems/Crafting/Blueprint/Art/blueprint_ui_image_placeholder..png" id="2_ku2nf"]
+[ext_resource type="Texture2D" uid="uid://cjcxbpupxepx2" path="res://Core/Systems/Crafting/Blueprint/Art/blueprint_ui_container_front.png" id="1_b72kq"]
+[ext_resource type="Texture2D" uid="uid://c84c0vwjjktic" path="res://Core/Systems/Crafting/Blueprint/Art/blueprint_ui_image_placeholder..png" id="2_ku2nf"]
 [ext_resource type="PackedScene" uid="uid://70somrqkb0mp" path="res://Core/Entities/Player/Inventory/Items/Equipment & Resources/Resources/ResourceSlot.tscn" id="3_glks1"]
 
-[node name="BlueprintUi" type="AspectRatioContainer"]
+[node name="BlueprintUi" type="AspectRatioContainer" unique_id=278509368]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,16 +13,16 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Container - Front" type="TextureRect" parent="."]
+[node name="Container - Front" type="TextureRect" parent="." unique_id=1867690118]
 texture_filter = 1
 texture_repeat = 1
-layout_direction = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+layout_direction = 1
 texture = ExtResource("1_b72kq")
 
-[node name="Margin" type="MarginContainer" parent="Container - Front"]
+[node name="Margin" type="MarginContainer" parent="Container - Front" unique_id=1476125916]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.12200001
@@ -38,60 +38,60 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="Column" type="VBoxContainer" parent="Container - Front/Margin"]
+[node name="Column" type="VBoxContainer" parent="Container - Front/Margin" unique_id=1268017751]
 clip_contents = true
 layout_mode = 2
 alignment = 1
 
-[node name="Spacer2" type="Container" parent="Container - Front/Margin/Column"]
+[node name="Spacer2" type="Container" parent="Container - Front/Margin/Column" unique_id=560995231]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
 
-[node name="Image placeholder" type="AspectRatioContainer" parent="Container - Front/Margin/Column"]
+[node name="Image placeholder" type="AspectRatioContainer" parent="Container - Front/Margin/Column" unique_id=1508982975]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.65
 
-[node name="Nine Patch" type="NinePatchRect" parent="Container - Front/Margin/Column/Image placeholder"]
+[node name="Nine Patch" type="NinePatchRect" parent="Container - Front/Margin/Column/Image placeholder" unique_id=1993896701]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("2_ku2nf")
 region_rect = Rect2(8, 4, 16, 17)
 
-[node name="Image" type="TextureRect" parent="Container - Front/Margin/Column/Image placeholder/Nine Patch"]
+[node name="Image" type="TextureRect" parent="Container - Front/Margin/Column/Image placeholder/Nine Patch" unique_id=481086523]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Spacer3" type="Container" parent="Container - Front/Margin/Column"]
+[node name="Spacer3" type="Container" parent="Container - Front/Margin/Column" unique_id=1698161430]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
 
-[node name="Row" type="HBoxContainer" parent="Container - Front/Margin/Column"]
+[node name="Row" type="HBoxContainer" parent="Container - Front/Margin/Column" unique_id=786294039]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 alignment = 1
 
-[node name="Resource Slot" parent="Container - Front/Margin/Column/Row" instance=ExtResource("3_glks1")]
+[node name="Resource Slot" parent="Container - Front/Margin/Column/Row" unique_id=960969504 instance=ExtResource("3_glks1")]
 layout_mode = 2
 type = 0
 
-[node name="Resource Slot2" parent="Container - Front/Margin/Column/Row" instance=ExtResource("3_glks1")]
+[node name="Resource Slot2" parent="Container - Front/Margin/Column/Row" unique_id=1345409693 instance=ExtResource("3_glks1")]
 layout_mode = 2
 type = 1
 
-[node name="Resource Slot3" parent="Container - Front/Margin/Column/Row" instance=ExtResource("3_glks1")]
+[node name="Resource Slot3" parent="Container - Front/Margin/Column/Row" unique_id=732013488 instance=ExtResource("3_glks1")]
 layout_mode = 2
 
-[node name="Spacer" type="Container" parent="Container - Front/Margin/Column"]
+[node name="Spacer" type="Container" parent="Container - Front/Margin/Column" unique_id=961115859]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="Container - Back" type="NinePatchRect" parent="."]
+[node name="Container - Back" type="NinePatchRect" parent="." unique_id=524547752]
 layout_mode = 2
 patch_margin_left = 32
 patch_margin_top = 32

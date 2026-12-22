@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dd1bjjaxa7dur"]
+[gd_scene format=3 uid="uid://dd1bjjaxa7dur"]
 
 [ext_resource type="Script" uid="uid://c6713snp6048p" path="res://Core/Entities/Player/Inventory/Inventory.gd" id="1_ildrf"]
 [ext_resource type="PackedScene" uid="uid://n441ae7rc4mf" path="res://Core/Entities/Player/Inventory/Items/Equipment & Resources/Resources/ResourcesManager.tscn" id="3_4ustp"]
@@ -142,11 +142,11 @@ _data = {
 &"leaf_right": SubResource("Animation_mhrla")
 }
 
-[node name="Inventory" type="CanvasLayer"]
+[node name="Inventory" type="CanvasLayer" unique_id=1691435449]
 process_mode = 3
 script = ExtResource("1_ildrf")
 
-[node name="Background Panel" type="PanelContainer" parent="."]
+[node name="Background Panel" type="PanelContainer" parent="." unique_id=703706533]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -156,7 +156,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="Outer Margin" type="MarginContainer" parent="Background Panel"]
+[node name="Outer Margin" type="MarginContainer" parent="Background Panel" unique_id=1121772841]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 128
@@ -164,13 +164,13 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 16
 
-[node name="UI" type="NinePatchRect" parent="Background Panel/Outer Margin"]
+[node name="UI" type="NinePatchRect" parent="Background Panel/Outer Margin" unique_id=1291725455]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("11_nkym1")
 region_rect = Rect2(8, 56, 240, 136)
 
-[node name="Content" type="MarginContainer" parent="Background Panel/Outer Margin/UI"]
+[node name="Content" type="MarginContainer" parent="Background Panel/Outer Margin/UI" unique_id=1275676949]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.083
@@ -181,61 +181,59 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Pages-0" type="HBoxContainer" parent="Background Panel/Outer Margin/UI/Content"]
+[node name="Pages-0" type="HBoxContainer" parent="Background Panel/Outer Margin/UI/Content" unique_id=967499163]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Resources & Equipment" type="VBoxContainer" parent="Background Panel/Outer Margin/UI/Content/Pages-0"]
+[node name="Resources & Equipment" type="VBoxContainer" parent="Background Panel/Outer Margin/UI/Content/Pages-0" unique_id=635426587]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="Resources Manager" parent="Background Panel/Outer Margin/UI/Content/Pages-0/Resources & Equipment" instance=ExtResource("3_4ustp")]
+[node name="Resources Manager" parent="Background Panel/Outer Margin/UI/Content/Pages-0/Resources & Equipment" unique_id=209113976 instance=ExtResource("3_4ustp")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Page-Break" type="Container" parent="Background Panel/Outer Margin/UI/Content/Pages-0/Resources & Equipment"]
+[node name="Page-Break" type="Container" parent="Background Panel/Outer Margin/UI/Content/Pages-0/Resources & Equipment" unique_id=1783738030]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.03
 
-[node name="Equipment Manager" parent="Background Panel/Outer Margin/UI/Content/Pages-0/Resources & Equipment" instance=ExtResource("4_8yuvl")]
+[node name="Equipment Manager" parent="Background Panel/Outer Margin/UI/Content/Pages-0/Resources & Equipment" unique_id=1887839500 instance=ExtResource("4_8yuvl")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Page-Break" type="Container" parent="Background Panel/Outer Margin/UI/Content/Pages-0"]
+[node name="Page-Break" type="Container" parent="Background Panel/Outer Margin/UI/Content/Pages-0" unique_id=38720388]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="Inventory Map" parent="Background Panel/Outer Margin/UI/Content/Pages-0" instance=ExtResource("5_k1xai")]
+[node name="Inventory Map" parent="Background Panel/Outer Margin/UI/Content/Pages-0" unique_id=1604693501 instance=ExtResource("5_k1xai")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Pages-1" type="HBoxContainer" parent="Background Panel/Outer Margin/UI/Content"]
+[node name="Pages-1" type="HBoxContainer" parent="Background Panel/Outer Margin/UI/Content" unique_id=1527591036]
 visible = false
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Trinkets" parent="Background Panel/Outer Margin/UI/Content/Pages-1" instance=ExtResource("6_i2mwl")]
+[node name="Trinkets" parent="Background Panel/Outer Margin/UI/Content/Pages-1" unique_id=1257433109 instance=ExtResource("6_i2mwl")]
 unique_name_in_owner = true
 layout_mode = 2
 grid_script = ExtResource("8_g7iot")
 break_ratio = 0.18
 
-[node name="Page-Break" type="Container" parent="Background Panel/Outer Margin/UI/Content/Pages-1"]
+[node name="Page-Break" type="Container" parent="Background Panel/Outer Margin/UI/Content/Pages-1" unique_id=1801621469]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="Recipes" parent="Background Panel/Outer Margin/UI/Content/Pages-1" instance=ExtResource("6_i2mwl")]
+[node name="Recipes" parent="Background Panel/Outer Margin/UI/Content/Pages-1" unique_id=246915348 instance=ExtResource("6_i2mwl")]
 unique_name_in_owner = true
 layout_mode = 2
 grid_script = ExtResource("8_0vjyu")
 title = "Recipes"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_qjwj2")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1651406386]
+libraries/ = SubResource("AnimationLibrary_qjwj2")

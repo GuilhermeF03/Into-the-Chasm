@@ -1,7 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://b3i22gef6s8ly"]
+[gd_scene format=3 uid="uid://b3i22gef6s8ly"]
 
 [ext_resource type="Script" uid="uid://b1fkflhhnkgfn" path="res://Core/Systems/Combat/Contacts/Hitbox/CombatHitbox.gd" id="1_bn453"]
 
-
-[node name="Hitbox" type="Area2D"]
+[node name="Hitbox" type="Area2D" unique_id=1221445505]
 script = ExtResource("1_bn453")

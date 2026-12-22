@@ -1,4 +1,4 @@
-[gd_resource type="BehaviorTree" load_steps=37 format=3 uid="uid://cnfda5ah2ves0"]
+[gd_resource type="BehaviorTree" format=3 uid="uid://cnfda5ah2ves0"]
 
 [ext_resource type="Script" uid="uid://caw38h4uwggc1" path="res://Core/Entities/Mob/AI/Tasks/Core/get_player.gd" id="1_3xgrr"]
 [ext_resource type="Script" uid="uid://dy82agixnm8nm" path="res://Core/Entities/Mob/AI/Tasks/Attack/burrow_attack.gd" id="2_nt160"]

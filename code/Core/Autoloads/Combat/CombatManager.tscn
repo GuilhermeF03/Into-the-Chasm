@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://djeb2lrm2uada"]
+[gd_scene format=3 uid="uid://djeb2lrm2uada"]
 
 [ext_resource type="Script" uid="uid://ikjaxu33f8gq" path="res://Core/Autoloads/Combat/CombatManager.gd" id="1_y10e7"]
 
-[node name="CombatManager" type="Node2D"]
+[node name="CombatManager" type="Node2D" unique_id=93089385]
 script = ExtResource("1_y10e7")

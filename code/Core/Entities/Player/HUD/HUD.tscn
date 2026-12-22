@@ -1,13 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://5xry0mnc8j7o"]
+[gd_scene format=3 uid="uid://5xry0mnc8j7o"]
 
 [ext_resource type="PackedScene" uid="uid://okq1vurdbveb" path="res://Core/Entities/Player/Inventory/Items/Equipment & Resources/Equipment/Weapon/WeaponSlot.tscn" id="2_nolva"]
 [ext_resource type="PackedScene" uid="uid://cwd6cyumiarat" path="res://Core/Entities/Player/HUD/Lives/LivesContainer.tscn" id="3_ehtfw"]
 [ext_resource type="PackedScene" uid="uid://b2uv4ura4s6tm" path="res://Core/Entities/Player/HUD/Minimap/Minimap.tscn" id="3_ip4nk"]
 [ext_resource type="Script" uid="uid://cpar6l66nnxya" path="res://Core/Entities/Player/Inventory/Items/Equipment & Resources/Equipment/Tools/ToolsManager.gd" id="3_qsm07"]
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=1980930809]
 
-[node name="Container" type="VBoxContainer" parent="."]
+[node name="Container" type="VBoxContainer" parent="." unique_id=1204913720]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Stats" type="MarginContainer" parent="Container"]
+[node name="Stats" type="MarginContainer" parent="Container" unique_id=1395419933]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
@@ -23,14 +23,14 @@ mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 
-[node name="Content" type="HBoxContainer" parent="Container/Stats"]
+[node name="Content" type="HBoxContainer" parent="Container/Stats" unique_id=1717060013]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="Equipment" type="VBoxContainer" parent="Container/Stats/Content"]
+[node name="Equipment" type="VBoxContainer" parent="Container/Stats/Content" unique_id=577375835]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.1
@@ -38,14 +38,17 @@ mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Weapon" parent="Container/Stats/Content/Equipment" instance=ExtResource("2_nolva")]
+[node name="Weapon" parent="Container/Stats/Content/Equipment" unique_id=2089327855 instance=ExtResource("2_nolva")]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.8
 mouse_filter = 2
 dock = 1
 
-[node name="Tool Holders" type="HBoxContainer" parent="Container/Stats/Content/Equipment"]
+[node name="Stats Panel" parent="Container/Stats/Content/Equipment/Weapon/Weapon Ability Progress" index="0"]
+layout_mode = 0
+
+[node name="Tool Holders" type="HBoxContainer" parent="Container/Stats/Content/Equipment" unique_id=1464035936]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
@@ -53,23 +56,23 @@ mouse_filter = 2
 script = ExtResource("3_qsm07")
 dock = 1
 
-[node name="Lives" parent="Container/Stats/Content" instance=ExtResource("3_ehtfw")]
+[node name="Lives" parent="Container/Stats/Content" unique_id=1415423960 instance=ExtResource("3_ehtfw")]
 layout_mode = 2
 alignment = 1
 
-[node name="Break" type="Container" parent="Container/Stats/Content"]
+[node name="Break" type="Container" parent="Container/Stats/Content" unique_id=990133966]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 mouse_filter = 2
 
-[node name="Break" type="Container" parent="Container"]
+[node name="Break" type="Container" parent="Container" unique_id=780053928]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.8
 mouse_filter = 2
 
-[node name="Minimap" type="MarginContainer" parent="Container"]
+[node name="Minimap" type="MarginContainer" parent="Container" unique_id=1515335082]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.6
@@ -79,17 +82,17 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="Content" type="HBoxContainer" parent="Container/Minimap"]
+[node name="Content" type="HBoxContainer" parent="Container/Minimap" unique_id=1629865685]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="Container" type="Container" parent="Container/Minimap/Content"]
+[node name="Container" type="Container" parent="Container/Minimap/Content" unique_id=1858392741]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Minimap" parent="Container/Minimap/Content" instance=ExtResource("3_ip4nk")]
+[node name="Minimap" parent="Container/Minimap/Content" unique_id=544300775 instance=ExtResource("3_ip4nk")]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3

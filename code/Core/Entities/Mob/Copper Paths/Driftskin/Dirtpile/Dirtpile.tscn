@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://dhpbsgiao8ia3"]
+[gd_scene format=4 uid="uid://dhpbsgiao8ia3"]
 
 [sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_cc64p"]
 _data = PackedByteArray("AAADAAUAAAABAAAAQAAAACAAAADsAAAAUklGRuQAAABXRUJQVlA4TNcAAAAvP8AHEC+gkG0EGB/B73CK2jZic0Uxbr4PwKlp24DJ20Gk/PFVmv8A8Nv9KYOUbgFybbttI4gVCJ6jPY1jNKDQQCqA4fVfzCRMnmVE/ydA/mc1LpuJyBikIlYVE9EhaMigBVOV2FErTAq3IUju0FCqh1WmGW+QgjLG/WTvJapCm6z7TlCGsvOij0NMwzsT2l1DKnNnp29auEmM7+xUf1I8IlO7d4BdjRTCDvoMYjregQZc1SMa1O3kWqEQsixnh7YdfVvOFCBmNi/H+bD5YSbB2cyS5CQ/KgA=")
@@ -29,13 +29,13 @@ _data = {
 radius = 5.0
 height = 26.0
 
-[node name="Dirtpile" type="StaticBody2D" groups=["Driftskin - dirtpiles"]]
+[node name="Dirtpile" type="StaticBody2D" unique_id=1087221376 groups=["Driftskin - dirtpiles"]]
 z_index = 1
 scale = Vector2(5, 5)
 collision_layer = 64
 collision_mask = 64
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=757258643]
 texture_filter = 1
 texture = SubResource("PortableCompressedTexture2D_cc64p")
 metadata/_aseprite_wizard_interface_config_ = {
@@ -56,12 +56,10 @@ metadata/_aseprite_wizard_config_ = {
 }
 metadata/_aseprite_wizard_source_file_hash_ = "a6684c92a54beb523882978ccc7e0300"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_lq0nh")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1500558794]
+libraries/ = SubResource("AnimationLibrary_lq0nh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1207051864]
 position = Vector2(-0.4, 4)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_cc64p")

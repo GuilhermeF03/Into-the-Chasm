@@ -365,7 +365,7 @@ _data = {
 radius = 16.0
 height = 48.0
 
-[node name="Player" type="CharacterBody2D" groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=6833169 groups=["Player"]]
 process_mode = 3
 z_index = 1
 y_sort_enabled = true
@@ -374,67 +374,67 @@ collision_mask = 64
 motion_mode = 1
 script = ExtResource("1_3iq6n")
 
-[node name="-- COMBAT --" type="Node" parent="."]
+[node name="-- COMBAT --" type="Node" parent="." unique_id=1119303330]
 
-[node name="Knockback" parent="." instance=ExtResource("2_vp70m")]
+[node name="Knockback" parent="." unique_id=168443521 instance=ExtResource("2_vp70m")]
 
-[node name="Hurtbox" parent="." instance=ExtResource("2_vfu44")]
+[node name="Hurtbox" parent="." unique_id=2122572089 instance=ExtResource("2_vfu44")]
 collision_layer = 8
 collision_mask = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1664680979]
 shape = SubResource("CapsuleShape2D_vp70m")
 
-[node name="Weapon" type="Node2D" parent="."]
+[node name="Weapon" type="Node2D" parent="." unique_id=2064394980]
 script = ExtResource("7_jynvv")
 
-[node name="WeaponHandler" type="Node2D" parent="Weapon"]
+[node name="WeaponHandler" type="Node2D" parent="Weapon" unique_id=548385909]
 position = Vector2(50, 0)
 scale = Vector2(5, 5)
 
-[node name="Tools" type="Node2D" parent="."]
+[node name="Tools" type="Node2D" parent="." unique_id=370507806]
 script = ExtResource("12_061yh")
 
-[node name="Status" parent="." instance=ExtResource("4_70avk")]
+[node name="Status" parent="." unique_id=529863508 instance=ExtResource("4_70avk")]
 
-[node name="-- ITEM COLLECT --" type="Node" parent="."]
+[node name="-- ITEM COLLECT --" type="Node" parent="." unique_id=2082787368]
 
-[node name="Collect" type="Area2D" parent="."]
+[node name="Collect" type="Area2D" parent="." unique_id=1183470306]
 collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collect"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collect" unique_id=949663462]
 position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_5tmpo")
 
-[node name="Trigger" type="Area2D" parent="."]
+[node name="Trigger" type="Area2D" parent="." unique_id=927959032]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=1862833903]
 shape = SubResource("CircleShape2D_3xweo")
 
-[node name="-- TIMERS --" type="Node" parent="."]
+[node name="-- TIMERS --" type="Node" parent="." unique_id=1384241682]
 
-[node name="DodgeTimer" type="Timer" parent="."]
+[node name="DodgeTimer" type="Timer" parent="." unique_id=14305277]
 one_shot = true
 
-[node name="-- UI --" type="Node" parent="."]
+[node name="-- UI --" type="Node" parent="." unique_id=653371323]
 
-[node name="Inventory" parent="." instance=ExtResource("2_urbfw")]
+[node name="Inventory" parent="." unique_id=981070994 instance=ExtResource("2_urbfw")]
 layer = 2
 visible = false
 
-[node name="HUD" parent="." instance=ExtResource("9_hyecf")]
+[node name="HUD" parent="." unique_id=1989955908 instance=ExtResource("9_hyecf")]
 
-[node name="-- CONTROLLERS --" type="Node" parent="."]
+[node name="-- CONTROLLERS --" type="Node" parent="." unique_id=1070865123]
 
-[node name="Movement" type="Node2D" parent="."]
+[node name="Movement" type="Node2D" parent="." unique_id=743526400]
 script = ExtResource("12_lmeus")
 
-[node name="-- MISC --" type="Node" parent="."]
+[node name="-- MISC --" type="Node" parent="." unique_id=1722999934]
 
-[node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("camera")]
+[node name="Camera" type="Camera2D" parent="." unique_id=1735841516 node_paths=PackedStringArray("camera")]
 physics_interpolation_mode = 1
 top_level = true
 zoom = Vector2(1.5, 1.5)
@@ -449,12 +449,12 @@ editor_draw_drag_margin = true
 script = ExtResource("2_hacra")
 camera = NodePath("../PhantomCamera2D")
 
-[node name="PhantomCameraHost" type="Node" parent="Camera"]
+[node name="PhantomCameraHost" type="Node" parent="Camera" unique_id=331288247]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("2_fvu4l")
 
-[node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=599439830 node_paths=PackedStringArray("follow_target")]
 top_level = true
 script = ExtResource("7_ikipm")
 follow_mode = 5
@@ -463,13 +463,11 @@ zoom = Vector2(1.5, 1.5)
 tween_resource = SubResource("Resource_2evhq")
 draw_limits = true
 
-[node name="Animation" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_4p46q")
-}
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=1214043483]
+libraries/ = SubResource("AnimationLibrary_4p46q")
 script = ExtResource("14_70avk")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=769099655]
 texture_filter = 1
 material = ExtResource("2_uw7o4")
 scale = Vector2(5, 5)
@@ -498,7 +496,7 @@ metadata/_aseprite_wizard_interface_config_ = {
 }
 metadata/_aseprite_wizard_source_file_hash_ = "86cf4bab82009ad414faec216bd874d6"
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1950259394]
 position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_0n3kf")
 

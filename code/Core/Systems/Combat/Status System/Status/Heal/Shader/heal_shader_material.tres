@@ -2,7 +2,6 @@
 
 [ext_resource type="Shader" uid="uid://u6yvla6j137" path="res://Core/Systems/Combat/Status System/Status/Heal/Shader/heal_shader.gdshader" id="1_ibfr1"]
 
-
 [resource]
 shader = ExtResource("1_ibfr1")
 shader_parameter/heal_color = Color(0.744827, 0, 0.0783338, 1)
