@@ -1,11 +1,8 @@
-extends StatusEffect
-class_name ShaderEffect
+@tool
+class_name ShaderEffect extends StatusEffect
 
-#region Data
-@export_group("Data")
-@export var shader : Shader
-@export var color : Color
-#endregion 
+@export var color := Color.WHITE
 
-func apply(_entity : Entity) -> void:
-	pass
+
+func apply(entity: CombatEntity) -> void:
+	entity.flash_status(color)

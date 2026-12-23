@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dut7qifndq4u0" path="res://Core/Systems/Crafting/Items/Resources/PickableResource.gd" id="1_udx31"]
 [ext_resource type="Texture2D" uid="uid://ekmbsrud0m58" path="res://Core/Systems/Crafting/Items/Resources/Art/minerals_icon.png" id="2_tcby1"]
+[ext_resource type="Texture2D" path="res://Core/Items/Data/PickupShadow.tres" id="3_shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rck3t"]
 radius = 64.0
@@ -13,26 +14,32 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("Sprite2D:position:y")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, -8), Vector2(0, 0)]
+"values": [-5.0, -13.0, -5.0]
 }
 tracks/1/type = "value"
-tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../InnerBody/CollisionShape2D:position")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
+tracks/1/path = NodePath("Shadow:scale")
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
+"transitions": PackedFloat32Array(-2, -2, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, -8), Vector2(0, 0)]
+"values": [Vector2(0.45, 0.45), Vector2(0.55, 0.55), Vector2(0.45, 0.45)]
+}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shadow:self_modulate:a")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [1.0, 0.48, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dcoea"]
@@ -40,10 +47,8 @@ _data = {
 &"hover": SubResource("Animation_fpw6r")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_kvaxt"]
-
 [node name="PickableResource" type="Area2D" unique_id=1797358431]
-y_sort_enabled = true
+z_index = 1
 scale = Vector2(2, 2)
 collision_layer = 0
 collision_mask = 2
@@ -52,20 +57,17 @@ script = ExtResource("1_udx31")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=374048800]
 shape = SubResource("CircleShape2D_rck3t")
 
+[node name="Shadow" type="Sprite2D" parent="."]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_shadow")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=8709413]
 texture_filter = 1
 texture = ExtResource("2_tcby1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1630938846]
-root_node = NodePath("../Sprite2D")
+callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_dcoea")
 autoplay = &"hover"
 
-[node name="InnerBody" type="Area2D" parent="." unique_id=472782616]
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InnerBody" unique_id=168339460]
-shape = SubResource("CircleShape2D_kvaxt")
-
 [connection signal="area_entered" from="." to="." method="_on_player_enter"]
-[connection signal="body_entered" from="InnerBody" to="." method="_on_collected"]

@@ -1,4 +1,4 @@
-extends CombatantData
+extends CombatEntityData
 class_name EnemyData
 
 ## =================
@@ -23,11 +23,6 @@ class_name EnemyData
 func get_drops() -> Array[PackedScene]:
 	var drops: Array[PackedScene] = []
 	for entry in loot_table:
-		if randf() <= entry.drop_chance:
-			var quantity := randi_range(
-				entry.min_quantity,
-				entry.max_quantity
-			)
-			for i in quantity:
-				drops.append(entry.scene)
+		if entry:
+			drops.append_array(entry.roll())
 	return drops

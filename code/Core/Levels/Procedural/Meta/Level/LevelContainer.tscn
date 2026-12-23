@@ -2,9 +2,50 @@
 
 [ext_resource type="PackedScene" uid="uid://b8om77y7wwhgt" path="res://Core/Levels/Procedural/Meta/Level/Level.tscn" id="1_3s70p"]
 [ext_resource type="Resource" uid="uid://ranorrfcwq56" path="res://Core/Levels/Procedural/Biomes/Placeholder/PlaceholderLevelData.tres" id="2_ct7m4"]
+[ext_resource type="Script" path="res://Core/Levels/Procedural/Meta/Level/LevelContainer.gd" id="3_run"]
 
 [node name="Level Container" type="Node2D" unique_id=11344211]
 y_sort_enabled = true
+script = ExtResource("3_run")
 
 [node name="Level" parent="." unique_id=1226558487 instance=ExtResource("1_3s70p")]
 data = ExtResource("2_ct7m4")
+
+[node name="RunEndScreen" type="CanvasLayer" parent="."]
+process_mode = 2
+layer = 10
+visible = false
+
+[node name="Background" type="ColorRect" parent="RunEndScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.045, 0.07, 1)
+
+[node name="Center" type="CenterContainer" parent="RunEndScreen/Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Options" type="VBoxContainer" parent="RunEndScreen/Background/Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="RunResult" type="Label" parent="RunEndScreen/Background/Center/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "You fell"
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="RunEndScreen/Background/Center/Options"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Retry"

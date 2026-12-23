@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dscvj7xpdri4f"]
-
-[ext_resource type="Script" uid="uid://c8bc0fdckjtcj" path="res://Core/Systems/Combat/Contacts/Hurtbox/CombatHurtbox.gd" id="1_pgjgp"]
-
-[node name="Hurtbox" type="Area2D" unique_id=1233291376]
-script = ExtResource("1_pgjgp")

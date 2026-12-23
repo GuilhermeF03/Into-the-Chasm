@@ -1,116 +1,87 @@
-extends CharacterBody2D
-class_name Bullet
+class_name Bullet extends CharacterBody2D
+
+@export var MOVEMENT_SPEED := 50.0
+@export var DESPAWN_TIME := 3.0
+
+@onready var player_hitbox: Hitbox = $"Player Hitbox"
+@onready var enemy_hitbox: Hitbox = $"Enemy Hitbox"
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var parry_area: Area2D = $Parry
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var despawn_timer: Timer = $"De-spawn timer"
+
+signal on_destruction(arrow: Bullet)
+
+var direction: Vector2
+var _source: CombatEntity
+var _reflected := false
+var _destroyed := false
 
 
-#region Constants
-@export_group("Constants")
-@export var MOVEMENT_SPEED = 50
-@export var DESPAWN_TIME = 3
-#endregion
-
-#region Nodes
-@export_group("Nodes")
-
-@export_subgroup("Hitboxes")
-@onready var player_hitbox = $"Player Hitbox"
-@onready var enemy_hitbox = $"Enemy Hitbox"
-
-@onready var sprite = $Sprite2D
-@onready var parry_area = $Parry
-@onready var world_detection_zone = $"World detection zone"
-@onready var animation_player = $AnimationPlayer
-@onready var despawn_timer = $"De-spawn timer"
-#endregion
-
-#region Signals
-@export_group("Signals")
-signal on_destruction(arrow : Bullet)
-#endregion
-
-#region Enums
-enum HITBOX_INDEX {PLAYER, ENEMY}
-#endregion
+func setup(source: CombatEntity, damage: DamageData, heading: Vector2, speed: float) -> void:
+	_source = source
+	direction = heading
+	MOVEMENT_SPEED = speed
+	for child: Hitbox in [$"Player Hitbox", $"Enemy Hitbox"]:
+		child.combat_entity = source
+		child.damage_data = damage
 
 
-#region Data
-@export_group("Data")
-var direction : Vector2
-var tween : Tween
-#endregion
+func _ready() -> void:
+	if _source:
+		add_collision_exception_with(_source)
+	if is_instance_valid(EntityManager.player):
+		add_collision_exception_with(EntityManager.player)
 
-
-#region builtins
-func _ready():
-	## Connect signals
 	parry_area.area_entered.connect(on_parry)
-	parry_area.body_entered.connect(on_parry)
-	
-	## Connect hitboxes
-	player_hitbox.area_entered.connect(on_destroy)
-	player_hitbox.body_entered.connect(on_destroy)
-	
-	enemy_hitbox.area_entered.connect(on_destroy)
-	enemy_hitbox.body_entered.connect(on_destroy)
-	
-	world_detection_zone.area_entered.connect(on_world_collision)
-	world_detection_zone.body_entered.connect(on_world_collision)
-	
-	## On timeout, despawn
+	player_hitbox.on_hit.connect(_on_hit.bind(player_hitbox))
+	enemy_hitbox.on_hit.connect(_on_hit.bind(enemy_hitbox))
 	despawn_timer.timeout.connect(on_destroy)
 
 
-func _physics_process(_delta):
-	move_and_slide()
-#endregion
+func _physics_process(delta: float) -> void:
+	if move_and_collide(velocity * delta):
+		on_destroy()
 
 
-func fly():
-	animation_player.play("Fly")
+func fly() -> void:
+	animation_player.play(&"Fly")
 	despawn_timer.start(DESPAWN_TIME)
-	print("started timer")
-	global_rotation = get_rotation_to(direction)
+	global_rotation = direction.angle()
 	velocity = direction * MOVEMENT_SPEED
+	player_hitbox.set_deferred("monitoring", true)
 
 
-#region Aux
-func get_rotation_to(dir : Vector2):
-	var angle = dir.angle()
-	print("[%s] angle: %s" % [get_class() , rad_to_deg(angle)])
-	return angle
-	
-	
-func reset():
+func reset() -> void:
 	velocity = Vector2.ZERO
-	
-	set_hitbox(player_hitbox, true)
-	set_hitbox(enemy_hitbox, false)
-	
+	_destroyed = false
+	_reflected = false
+	player_hitbox.set_deferred("monitoring", false)
+	enemy_hitbox.set_deferred("monitoring", false)
 	despawn_timer.stop()
-#endregion
 
 
-#region Signal handlers
-func on_parry(_other):
+func on_parry(_area: Area2D) -> void:
+	if _reflected or _destroyed:
+		return
+	_reflected = true
 	velocity = -direction * MOVEMENT_SPEED
-	
-	set_hitbox(player_hitbox, false)
-	set_hitbox(enemy_hitbox, true)
-	
-	global_rotation = get_rotation_to(-direction)
+	player_hitbox.set_deferred("monitoring", false)
+	enemy_hitbox.set_deferred("monitoring", true)
+	global_rotation = velocity.angle()
 
 
-func on_destroy(other = null):
-	if other != null:
-		print("Destroyed by: ", other.name)
-	on_destruction.emit(self)
-	print("destroyed")
-	
-	
-func on_world_collision(_other):
-	pass
-	
-	
-func set_hitbox(hitbox : Area2D, value : bool):
-	hitbox.set_deferred("monitorable", value)
-	hitbox.set_deferred("monitoring", value)
-#endregion
+func _on_hit(target: Hurtbox, hitbox: Hitbox) -> void:
+	if not _destroyed:
+		target.on_hurt.emit(hitbox)
+		on_destroy()
+
+
+func on_destroy() -> void:
+	if _destroyed:
+		return
+	_destroyed = true
+	if on_destruction.has_connections():
+		on_destruction.emit(self)
+	else:
+		queue_free()

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bk12ad6pejafj"]
+
+[ext_resource type="Script" uid="uid://frsm01x8vww3" path="res://Core/Objects/LootEntry.gd" id="1_jx0c5"]
+[ext_resource type="Script" uid="uid://dih5uka4r4nol" path="res://Core/Entities/Mob/EnemyData.gd" id="2_w25vs"]
+[ext_resource type="Script" path="res://Core/Systems/Combat/Data/DamageData.gd" id="damage_data"]
+
+[sub_resource type="Resource" id="AttackDamage"]
+script = ExtResource("damage_data")
+
+[resource]
+script = ExtResource("2_w25vs")
+damage_data = SubResource("AttackDamage")
+move_speed = 128.0
+attack_speed = 1050.0
+attack_cooldown = 0.8
+metadata/_custom_type_script = "uid://dih5uka4r4nol"

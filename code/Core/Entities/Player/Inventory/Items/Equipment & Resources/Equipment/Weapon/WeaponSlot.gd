@@ -15,16 +15,16 @@ class_name WeaponSlot
 func _ready():
 	InventoryManager.weapon_changed.connect(equip)
 	InventoryManager.weapon_ability_progress_changed.connect(update_ability_progress)
+	if InventoryManager.curr_weapon:
+		equip(InventoryManager.curr_weapon)
 	if dock != null:
 		pass
 		#ability_progress.dock = dock
 #endregion
 
 #region Weapon Management
-func equip(weapon : WeaponItem):
-	#ability_progress.item_data = weapon
-	#ability_progress.stats.set_stats(weapon)
-	ability_progress.texture_over = weapon.data.texture
+func equip(weapon: WeaponData) -> void:
+	ability_progress.texture_over = weapon.texture
 
 
 func update_ability_progress(value : float):

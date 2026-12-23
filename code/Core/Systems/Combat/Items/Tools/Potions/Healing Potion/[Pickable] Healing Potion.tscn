@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dvo2pao4k66g8"]
+
+[ext_resource type="PackedScene" path="res://Core/Items/Data/PickableItem.tscn" id="1_pickup"]
+[ext_resource type="Resource" path="res://Core/Systems/Combat/Items/Tools/Potions/Healing Potion/[Data] Healing Potion.tres" id="2_data"]
+
+[node name="HealingPotion" instance=ExtResource("1_pickup")]
+data = ExtResource("2_data")

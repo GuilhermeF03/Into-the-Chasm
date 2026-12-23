@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Core/Levels/Procedural/Meta/Level/DungeonExit.gd" id="1_exit"]
+[ext_resource type="PackedScene" path="res://Core/Objects/Data/InteractArea.tscn" id="2_interact"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_exit"]
+radius = 65.0
+
+[node name="DungeonExit" type="Node2D"]
+z_index = 1
+script = ExtResource("1_exit")
+
+[node name="Marker" type="Polygon2D" parent="."]
+color = Color(0.34, 0.33, 0.43, 0.9)
+polygon = PackedVector2Array(-34, 0, -22, -15, 22, -15, 34, 0, 22, 15, -22, 15)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -80.0
+offset_top = 18.0
+offset_right = 80.0
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "Exit locked"
+horizontal_alignment = 1
+
+[node name="InteractArea" parent="." instance=ExtResource("2_interact")]
+monitoring = false
+toggle_only = true
+
+[node name="Collision" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("CircleShape2D_exit")

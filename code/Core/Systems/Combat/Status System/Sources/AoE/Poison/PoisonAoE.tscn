@@ -1,18 +1,51 @@
 [gd_scene format=4 uid="uid://ceu0hd7c74vft"]
 
 [ext_resource type="PackedScene" uid="uid://cfkcoi4nsln6u" path="res://Core/Systems/Combat/Status System/Sources/AoE/StatusAoE.tscn" id="1_gihnn"]
-[ext_resource type="Resource" uid="uid://cpaon3roew4jo" path="res://Core/Systems/Combat/Status System/Status/Poison/[D] Poison Status.tres" id="2_1fjcw"]
+[ext_resource type="Resource" uid="uid://cpaon3roew4jo" path="res://Core/Systems/Combat/Status System/Status/Poison/[Data] Poison Status.tres" id="2_1fjcw"]
+[ext_resource type="Material" path="res://Core/Systems/Combat/Status System/Status/Poison/Shader/poison_material.tres" id="3_poison"]
+[ext_resource type="Texture2D" path="res://Core/Systems/Combat/Items/Tools/Potions/Poison Vial/Art/poison-bubble.png" id="4_bubbles"]
 
 [sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_1fjcw"]
 _data = PackedByteArray("AAADAAUAAAABAAAAIAAAACAAAACEAAAAUklGRnwAAABXRUJQVlA4TG8AAAAvH8AHEB8gJCBTnmgeiZj/wBU4qrZtOi4zOw1+DVQQw06EuYQ+9n8FDeYIjpXfszILENH/CfDf+zDqWdWxna6rDi7ZpcA9yZBRknQe1Nk/OCdJjctTZY1rkimqJG3ckrKGe5kJVEXVgU1rXIOBDwMA")
 size_override = Vector2(32, 32)
 
-[node name="AoE" unique_id=12169957 instance=ExtResource("1_gihnn")]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pool"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(12, 4, 0)
+direction = Vector3(0, -1, 0)
+spread = 22.0
+initial_velocity_min = 8.0
+initial_velocity_max = 18.0
+gravity = Vector3(0, -12, 0)
+scale_min = 0.55
+scale_max = 1.1
+
+[node name="AoE" unique_id=12169957 node_paths=PackedStringArray("visual_mask") instance=ExtResource("1_gihnn")]
+rotation = 0.0
+scale = Vector2(2.5, 2.5)
+collision_layer = 0
+collision_mask = 40
+monitorable = false
 status_data = ExtResource("2_1fjcw")
+reapply_while_inside = true
+spread_ticks = 3
+blocker_mask = 64
+visual_mask = NodePath("Visuals")
+max_puddles = 4
+puddle_spacing = 34.0
+puddle_randomness = 0.2
+puddle_spawn_interval = 0.25
+fade_out_time = 0.35
 lifetime_time = 10.0
 
-[node name="Sprite" type="Sprite2D" parent="." index="0" unique_id=601973503]
+[node name="Visuals" type="Polygon2D" parent="." index="0"]
+clip_children = 1
+polygon = PackedVector2Array(-20, -32, 20, -32, 20, 20, -20, 20)
+
+[node name="Sprite" type="Sprite2D" parent="Visuals" unique_id=601973503]
 texture_filter = 1
+material = ExtResource("3_poison")
 texture = SubResource("PortableCompressedTexture2D_1fjcw")
 metadata/_aseprite_wizard_interface_config_ = {
 "output_section": true,
@@ -34,6 +67,16 @@ metadata/_aseprite_wizard_config_ = {
 metadata/_aseprite_wizard_source_file_hash_ = "75388ef9a0aadbd00e4bf89c36ecf264"
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=1183471553]
-position = Vector2(-0.58149, 3.78149)
-scale = Vector2(3.09537, 0.51251)
-polygon = PackedVector2Array(0.463538, -8.21088, -0.0189024, -8.21088, -0.294583, -6.12962, -0.294583, -4.46461, 0.256778, -4.46461, 0.601378, -6.12962, 0.601378, -8.21088)
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-16, 0, -11, -6, 0, -8, 11, -6, 16, 0, 11, 6, 0, 8, -11, 6)
+
+[node name="Bubbles" type="GPUParticles2D" parent="Visuals"]
+texture_filter = 1
+amount = 8
+texture = ExtResource("4_bubbles")
+lifetime = 0.8
+preprocess = 0.4
+randomness = 0.35
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_pool")

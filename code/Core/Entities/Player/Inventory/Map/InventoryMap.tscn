@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://ciwd4xk1n0wwt"]
 
-[ext_resource type="Script" uid="uid://dejec4jk46ar0" path="res://Core/Entities/Player/Inventory/Map/InventoryMap.gd" id="1_5256t"]
+[ext_resource type="PackedScene" uid="uid://b2uv4ura4s6tm" path="res://Core/Entities/Player/HUD/Minimap/Minimap.tscn" id="1_map"]
 
-[node name="Iventory Map" type="VBoxContainer" unique_id=987999087]
+[node name="Inventory Map" type="VBoxContainer" unique_id=987999087]
 size_flags_horizontal = 3
-script = ExtResource("1_5256t")
 
 [node name="Break2" type="Container" parent="." unique_id=768979566]
 layout_mode = 2
@@ -16,7 +15,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 48
 bbcode_enabled = true
-text = "[center] <Level Name>"
+text = "[center]Dungeon map"
 fit_content = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1210870793]
@@ -30,6 +29,16 @@ theme_override_constants/margin_bottom = 16
 [node name="Content" type="PanelContainer" parent="MarginContainer" unique_id=613719234]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="DungeonMap" parent="MarginContainer/Content" instance=ExtResource("1_map")]
+layout_mode = 2
+
+[node name="Legend" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Gold outline = You   ·   Green room = Cleared   ·   Diamond = Exit"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Break" type="Container" parent="." unique_id=983902428]
 layout_mode = 2

@@ -1,4 +1,4 @@
-extends HandleableItem
+extends UsableItem
 class_name HandleableTool
 
 @export_group("Data")

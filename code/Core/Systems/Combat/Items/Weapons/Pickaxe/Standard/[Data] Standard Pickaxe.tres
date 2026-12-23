@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bd413dc6mw5pw"]
+
+[ext_resource type="Script" path="res://Core/Systems/Combat/Items/Weapons/Data/WeaponData.gd" id="1_weapon"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Items/Weapons/Pickaxe/Standard/[Usable] Standard Pickaxe.tscn" id="2_equipped"]
+[ext_resource type="Texture2D" path="res://Core/Systems/Combat/Items/Weapons/Pickaxe/Standard/Art/icon.png" id="3_icon"]
+[ext_resource type="Script" path="res://Core/Systems/Combat/Data/DamageData.gd" id="4_damage"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Items/Weapons/Effects/Boomerang/Boomerang.tscn" id="5_boomerang"]
+
+[sub_resource type="Resource" id="Resource_damage"]
+script = ExtResource("4_damage")
+
+[resource]
+script = ExtResource("1_weapon")
+equipped_scene = ExtResource("2_equipped")
+damage_data = SubResource("Resource_damage")
+special_attack_effect = ExtResource("5_boomerang")
+name = "Standard Pickaxe"
+type = 3
+texture = ExtResource("3_icon")
+pickup_scale = 3.6

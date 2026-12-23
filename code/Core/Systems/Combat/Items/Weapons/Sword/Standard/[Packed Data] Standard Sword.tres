@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cxc2n0mvg0653"]
+
+[ext_resource type="Script" path="res://Core/Systems/Combat/Items/Weapons/Data/WeaponData.gd" id="1_weapon"]
+[ext_resource type="Texture2D" path="res://Core/Systems/Combat/Items/Weapons/Sword/Standard/Art/icon.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Items/Weapons/Sword/Standard/[Usable] Standard Sword.tscn" id="3_equipped"]
+[ext_resource type="Script" path="res://Core/Systems/Combat/Data/DamageData.gd" id="4_damage"]
+
+[sub_resource type="Resource" id="Resource_damage"]
+script = ExtResource("4_damage")
+
+[resource]
+script = ExtResource("1_weapon")
+equipped_scene = ExtResource("3_equipped")
+damage_data = SubResource("Resource_damage")
+name = "Standard Sword"
+type = 3
+texture = ExtResource("2_icon")

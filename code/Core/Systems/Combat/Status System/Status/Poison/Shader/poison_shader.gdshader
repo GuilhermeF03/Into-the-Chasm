@@ -25,7 +25,5 @@ void fragment() {
 		tex_color.rgb + color.rgb * pulse, 
 		pulse * intensity
 	);
-    float blended_alpha = tex_color.a;
-
-    COLOR = vec4(blended_rgb, blended_alpha);
+    COLOR.rgb = blended_rgb;
 }

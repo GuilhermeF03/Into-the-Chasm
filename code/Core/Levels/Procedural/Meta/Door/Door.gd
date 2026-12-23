@@ -19,6 +19,7 @@ enum Direction{
 
 var texture : Texture2D
 var animation : StringName
+var is_open := false
 #endregion
 
 
@@ -47,20 +48,15 @@ func _set_direction():
 	)
 
 
-func open():
-	player.speed_scale = 1 
-	player.play(animation)
-	
-	await player.animation_finished
-	collision_shape.disabled = true
-
-
-func close():
-	player.speed_scale = -1
-	player.play(animation)
-	
-	await player.animation_finished
-	collision_shape.disabled = false
+func set_open(value: bool) -> void:
+	if is_open == value:
+		return
+	is_open = value
+	collision_shape.set_deferred("disabled", is_open)
+	if is_open:
+		player.play(animation)
+	else:
+		player.play_backwards(animation)
 	
 	
 	

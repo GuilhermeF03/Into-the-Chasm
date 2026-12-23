@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b33l2tbwbwdqq"]
+
+[ext_resource type="PackedScene" uid="uid://mfaax48jbp3w" path="res://Core/Items/Data/UsableItem.tscn" id="1_h12rx"]
+[ext_resource type="Script" uid="uid://ds55ikcrjl2rq" path="res://Core/Systems/Combat/Items/Weapons/Data/UsableWeapon.gd" id="2_rxxrj"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Contacts/Hitbox/Hitbox.tscn" id="3_hit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sword"]
+size = Vector2(70, 32)
+
+[node name="UsableWeapon" unique_id=2064365219 node_paths=PackedStringArray("sprite", "anim_player") instance=ExtResource("1_h12rx")]
+z_index = 1
+script = ExtResource("2_rxxrj")
+sprite = NodePath("Sprite2D")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="Sprite2D" parent="." index="1"]
+texture_filter = 1
+position = Vector2(35, 0)
+scale = Vector2(4, 4)
+
+[node name="Hitbox" parent="." instance=ExtResource("3_hit")]
+position = Vector2(50, 0)
+collision_layer = 4
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_sword")

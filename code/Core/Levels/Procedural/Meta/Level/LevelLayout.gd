@@ -10,8 +10,8 @@ const GRID_HEIGHT = LevelConfigConstants.GRID_HEIGHT
 @export var rooms : Dictionary = {}
 
 
-func _init(biome : LevelManager.Biome):
-	generate_layout(biome)
+func _init():
+	generate_layout()
 	
 
 func connect_rooms(prev: RoomNode, curr : RoomNode):
@@ -45,7 +45,7 @@ func connect_rooms(prev: RoomNode, curr : RoomNode):
 		))
 
 
-func generate_layout(biome : LevelManager.Biome) -> void:
+func generate_layout() -> void:
 	var rules_chain = LevelRulesChain.new()
 	
 	var grid : Array[String] = []
@@ -72,12 +72,7 @@ func generate_layout(biome : LevelManager.Biome) -> void:
 		var room_id = "A" + str(room_tile)
 		grid[room_tile] = room_id
 		
-		var room_layout = next_layout(biome)
-		
-		var room_data = RoomData.new(
-			room_id,
-			room_layout,
-		)
+		var room_data := RoomData.new(room_id)
 		
 		current_room = RoomNode.new(
 			rules_chain.to_vector(room_tile, GRID_WIDTH),
@@ -90,10 +85,7 @@ func generate_layout(biome : LevelManager.Biome) -> void:
 		rooms[current_room.data.id] = current_room
 		if prev_room == null:
 			curr_room_id = current_room.data.id
-
-
-func next_layout(_biome : LevelManager.Biome) -> String:
-	return "A"
+	rules_chain.free()
 
 
 class RoomNode:

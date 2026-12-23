@@ -14,8 +14,12 @@ var selected_icon = preload("uid://bsh6r365ldtjf")
 
 #region builtins
 func _ready():
-	for x in InventoryManager.INITIAL_TOOLS: 
+	for index in InventoryManager.tools.size():
 		add_tool()
+		var tool := InventoryManager.tools[index]
+		if tool:
+			equip(tool.data, index)
+	select_tool(InventoryManager.curr_tool_idx)
 
 	InventoryManager.tool_equipped.connect(equip)
 	InventoryManager.tool_unequipped.connect(unequip)
@@ -25,7 +29,6 @@ func _ready():
 
 #region equipment management
 func equip(tool : ToolData, index : int = -1):
-	print("%s: equipped" % [name])
 	update_holder(tool, index)
 
 
@@ -54,24 +57,12 @@ func update_holder(tool : ToolData, index : int = -1):
 	tool_slot.data = tool
 
 	
-func select_tool(index) -> void:
-	## Unselect tool - no tools to select
-	if index == null and curr_tool != null:
+func select_tool(index: int) -> void:
+	if curr_tool:
 		curr_tool.item_slot.container_texture = unselected_icon
-		curr_tool = null
-		return
-	
-	var tool : ToolSlot = self.get_child(index)
-
-	if tool.item_slot.item_data == null:
-		return
-
-	var prev_tool: ToolSlot = curr_tool
-	curr_tool = tool
-	curr_tool.item_slot.container_texture = selected_icon
-	
-	if prev_tool != null and prev_tool != curr_tool:
-		prev_tool.item_slot.container_texture = unselected_icon
+	curr_tool = get_child(index) as ToolSlot if index >= 0 else null
+	if curr_tool:
+		curr_tool.item_slot.container_texture = selected_icon
 		
 
 func drop_tool(slot : ToolSlot):

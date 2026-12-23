@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://crl5owfklwshp"]
 
-[ext_resource type="Script" uid="uid://cvauy6amef76v" path="res://Core/Systems/Trading/Items/Trinkets/PickableTrinket.gd" id="1_wg1ar"]
-[ext_resource type="PackedScene" uid="uid://cte68dj3jl77y" path="res://Core/Items/Data/PickableItem.tscn" id="2_i6tvj"]
+[ext_resource type="PackedScene" path="res://Core/Items/Data/PickableItem.tscn" id="1_pickup"]
+[ext_resource type="Script" path="res://Core/Systems/Trading/Items/Trinkets/Data/TrinketData.gd" id="2_trinket"]
+[ext_resource type="Texture2D" path="res://Core/Systems/Trading/Items/Trinkets/Art/trinket.png" id="3_icon"]
 
-[node name="PickableTrinket" type="Node2D" unique_id=83497665]
-y_sort_enabled = true
+[sub_resource type="Resource" id="Resource_trinket"]
+script = ExtResource("2_trinket")
+name = "Trinket"
+type = 4
+texture = ExtResource("3_icon")
+pickup_scale = 2.5
+
+[node name="PickableTrinket" instance=ExtResource("1_pickup")]
 texture_filter = 1
-script = ExtResource("1_wg1ar")
-
-[node name="PickableItem" parent="." unique_id=969002458 instance=ExtResource("2_i6tvj")]
-
-[connection signal="get_picked" from="PickableItem" to="." method="_on_get_picked"]
+data = SubResource("Resource_trinket")

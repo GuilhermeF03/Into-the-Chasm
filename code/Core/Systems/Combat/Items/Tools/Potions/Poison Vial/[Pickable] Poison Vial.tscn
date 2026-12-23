@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cghwksc0im8av"]
+
+[ext_resource type="PackedScene" path="res://Core/Items/Data/PickableItem.tscn" id="1_pickup"]
+[ext_resource type="Resource" path="res://Core/Systems/Combat/Items/Tools/Potions/Poison Vial/[Data] Poison Vial.tres" id="2_data"]
+
+[node name="PoisonVial" instance=ExtResource("1_pickup")]
+data = ExtResource("2_data")

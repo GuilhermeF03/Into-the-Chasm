@@ -22,7 +22,7 @@ extends Node
 @export var player_data : PlayerData
 
 @export_subgroup("Mobs")
-var mobs : Dictionary[StringName, CombatantData]
+var mobs : Dictionary[int, CombatEntityData]
 #endregion
 
 
@@ -34,32 +34,32 @@ func _ready() -> void:
 #endregion
 
 
-func register(this : Entity, data : CombatantData):
+func register(this : CombatEntity, data : CombatEntityData):
 	if this is Player:
 		player_data = data
 	elif this is Enemy:
-		mobs.set(this.name, data)
+		mobs.set(this.get_instance_id(), data)
 
 
-func fetch(this : Entity) -> CombatantData:
+func fetch(this : CombatEntity) -> CombatEntityData:
 	if this is Player:
 		return player_data
 	elif this is Enemy:
-		return mobs.get(this.name)
+		return mobs.get(this.get_instance_id())
 	else:
 		return null
 
 
-func update(this : Entity, data : CombatantData):
+func update(this : CombatEntity, data : CombatEntityData):
 	if this is Player:
 		player_data = data
 	elif this is Enemy:
-		mobs.set(this.name, data)
+		mobs.set(this.get_instance_id(), data)
 
 
-func unregister(this : Entity):
+func unregister(this : CombatEntity):
 	if this is Player:
 		player = null
 		player_data = null
 	elif this is Enemy:
-		mobs.set(this.name, null)
+		mobs.erase(this.get_instance_id())

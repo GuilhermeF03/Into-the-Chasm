@@ -1,50 +1,29 @@
 extends Camera2D
 class_name CameraController
 
-#region Constants
-@export_group("Constants")
+const MAX_AIM_LEAD := 84.0
+const MAX_LEAD := 128.0
 
-@export_subgroup("Camera")
-@export var CAMERA_VERTICAL_OFFSET = 200
-@export var CAMERA_HORIZONTAL_OFFSET = 0
-@export_range(1, 20, 5) var CAMERA_AXIS_DRIFT = 10
+@export_range(0.0, 0.3, 0.01) var movement_lead_time := 0.14
+@export_range(0.0, 0.4, 0.01) var aim_lead_scale := 0.18
+@export_range(1.0, 30.0) var lead_response := 14.0
 
-@export_subgroup("Mouse")
-@export_range(10, 500) var MAX_MOUSE_DRIFT = 250
-@export_range(1, 10) var MOUSE_DRIFT_FACTOR : float = 3.25
-#endregion
+signal flip_x(value: bool)
+signal flip_y(value: bool)
 
-#region Nodes
-@export_group("Nodes")
-@onready var player : Player = EntityManager.player
-@export var camera : PhantomCamera2D
-#endregion
 
-#region signals
-signal flip_x(value : bool)
-signal flip_y(value : bool)
-#endregion
+func handle_camera(move_velocity: Vector2, delta: float) -> void:
+	var mouse_offset := get_viewport().get_mouse_position() - get_viewport_rect().get_center()
+	var aim_lead := (mouse_offset / zoom * aim_lead_scale).limit_length(MAX_AIM_LEAD)
+	var target_lead := (move_velocity * movement_lead_time + aim_lead).limit_length(MAX_LEAD)
+	offset = offset.lerp(target_lead, 1.0 - exp(-lead_response * delta))
 
-#region Camera Movement
-func handle_camera():
-	if player.inventory.handling_input:
-		return
+	var aim := get_global_mouse_position() - global_position
+	flip_x.emit(aim.x < 0.0)
+	flip_y.emit(aim.y < 0.0)
 
-	var mouse_pos = get_global_mouse_position()
-	var player_pos = player.global_position
-	var camera_offset = Vector2(CAMERA_HORIZONTAL_OFFSET, CAMERA_VERTICAL_OFFSET)
-	# Calculate the axis based on the mouse position and player position
-	var axis = (mouse_pos - player_pos) + camera_offset
-	var axis_drift = axis * CAMERA_AXIS_DRIFT
-	var axis_normalized = axis_drift.normalized()
-	var mouse_drift = axis_normalized * MAX_MOUSE_DRIFT
 
-	# Calculate the clamped offset based on the mouse drift factor
-	var clamped_offset = axis / MOUSE_DRIFT_FACTOR
-	camera.follow_offset = Vector2(
-		clamp(clamped_offset.x, -abs(mouse_drift.x), abs(mouse_drift.x)),
-		clamp(clamped_offset.y, -abs(mouse_drift.y), abs(mouse_drift.y))
-	)
-	flip_x.emit(clamped_offset.x < 0)
-	flip_y.emit(mouse_pos.y < global_position.y)
-#endregion
+func snap_to_player() -> void:
+	offset = Vector2.ZERO
+	reset_physics_interpolation()
+	force_update_scroll()

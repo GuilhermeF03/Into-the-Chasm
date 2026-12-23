@@ -1,7 +1,14 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://ranorrfcwq56"]
 
 [ext_resource type="Script" uid="uid://b2pe1itia85kv" path="res://Core/Levels/Procedural/Meta/Level/LevelData.gd" id="1_whpby"]
+[ext_resource type="PackedScene" path="res://Core/Levels/Procedural/Biomes/Placeholder/RoomA.tscn" id="2_room_a"]
+[ext_resource type="PackedScene" path="res://Core/Levels/Procedural/Biomes/Placeholder/RoomB.tscn" id="3_room_b"]
+[ext_resource type="PackedScene" path="res://Core/Entities/Mob/Copper Paths/Driftskin/[Enemy] Driftskin.tscn" id="4_driftskin"]
+[ext_resource type="PackedScene" path="res://Core/Entities/Mob/Copper Paths/Riftscale/Riftscale.tscn" id="5_riftscale"]
+[ext_resource type="PackedScene" path="res://Core/Entities/Mob/Copper Paths/Drillwing/Drillwing.tscn" id="6_drillwing"]
 
 [resource]
 script = ExtResource("1_whpby")
 biome = 4
+room_scenes = Array[PackedScene]([ExtResource("2_room_a"), ExtResource("3_room_b")])
+enemy_scenes = Array[PackedScene]([ExtResource("4_driftskin"), ExtResource("5_riftscale"), ExtResource("6_drillwing")])

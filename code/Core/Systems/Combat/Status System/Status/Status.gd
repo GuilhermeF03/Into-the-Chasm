@@ -1,69 +1,86 @@
-extends Node
-class_name Status
+@tool
+class_name Status extends Node
 
 #region Data
 @export_group("Data")
+@export var data: StatusData:
+	set(value):
+		data = value
+		if Engine.is_editor_hint(): update_configuration_warnings()
 
-@export var data : StatusData
+@export var status_controller: StatusController:
+	set(value):
+		status_controller = value
+		if Engine.is_editor_hint(): update_configuration_warnings()
 
-@export_subgroup("Effects")
-@export var effects : Array[StatusEffect]
+var effects: Array[StatusEffect] = []
 #endregion
 
 #region State
-var active : bool : get = is_active
-var stacks : Array[Stack]
+var ttl: int:
+	set(value):
+		ttl = value
+		if Engine.is_editor_hint(): return
+		if ttl <= 0: _expire()
 #endregion
 
 #region Signals
-signal applied(status : Status)
+signal applied(status: Status)
+signal expired(status: Status)
 #endregion
 
 #region builtins
+func _enter_tree() -> void:
+	if Engine.is_editor_hint(): update_configuration_warnings()
+
 func _ready() -> void:
-	var children = get_children()
-	
-	var _effects = children.filter(func (it):
-		return it is StatusEffect
-	)
-	
-	effects.append_array(_effects)
+	if Engine.is_editor_hint(): return
+
+	var controller := _resolve_status_controller()
+	assert(controller != null, "%s requires a StatusController parent or @export assignment." % name)
+	if controller == null: return
+
+	status_controller = controller
+	effects.clear()
+	for child in get_children():
+		var effect := child as StatusEffect
+		if effect != null: effects.append(effect)
+
+	if data != null: ttl = data.lifetime_ticks
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PARENTED and Engine.is_editor_hint():
+		update_configuration_warnings()
+
+
+func _get_configuration_warnings() -> PackedStringArray:
+	var warnings := PackedStringArray()
+	if _resolve_status_controller() == null:
+		warnings.append("Status requires a StatusController parent node or an assigned status_controller export.")
+	if data == null:
+		warnings.append("Status has no StatusData assigned.")
+	return warnings
 #endregion
 
-#region lifecycle
-func is_active() -> bool : return not stacks.is_empty()
-
-func reset() -> void:
-	if not active: return
-	for stack in stacks:
-		stack.ticks = 0
+#region helpers
+func _resolve_status_controller() -> StatusController:
+	if status_controller != null:
+		return status_controller
+	return get_parent() as StatusController
 
 
-func add_stack():
-	if stacks.size() + 1 >= data.max_stacks:
-		print_debug("Max stacks reached")
-		return
-	
-	stacks.append(Stack.new())
-	
-
-func remove_stack(stack : Stack):
-	if stacks.is_empty(): return
-	stacks.erase(stack)
+func _expire() -> void:
+	expired.emit(self)
+	var controller := _resolve_status_controller()
+	if controller == null: return
+	controller.disable_status(self)
 #endregion
 
 #region behavior
-func apply(entity : Entity) -> void:
-	if not active: return
-	
+func apply(entity: CombatEntity) -> void:
 	for effect in effects:
 		effect.apply(entity)
 
 	applied.emit(self)
 #endregion
-
-
-
-#region Stack Class
-class Stack:
-	var ticks : int = 0

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b6fxsnkg8usd8"]
+
+[ext_resource type="Script" uid="uid://dnp3don3qa830" path="res://Core/Systems/Animation/Components/AnimationController.gd" id="1_dw2fw"]
+[ext_resource type="Script" uid="uid://c8bc0fdckjtcj" path="res://Core/Systems/Combat/Contacts/Hurtbox/Hurtbox.gd" id="2_nujo5"]
+[ext_resource type="Script" uid="uid://yosmlqsqrogs" path="res://Core/Systems/Combat/Status System/Status/StatusController.gd" id="3_afods"]
+[ext_resource type="Script" uid="uid://b1lojvqsqkhs2" path="res://Core/Systems/Combat/Knockback/KnockbackController.gd" id="4_0t7ko"]
+[ext_resource type="Script" uid="uid://dadiyubd72xa4" path="res://Core/Systems/Movement/Components/MovementController.gd" id="5_fhphq"]
+
+[node name="CombatEntity" type="CharacterBody2D" unique_id=97350758]
+
+[node name="--- Animation ---" type="Node" parent="." unique_id=2070105817]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650002544]
+
+[node name="AnimationController" type="AnimationPlayer" parent="." unique_id=1037937512]
+script = ExtResource("1_dw2fw")
+metadata/_custom_type_script = "uid://dnp3don3qa830"
+
+[node name="--- Combat ---" type="Node" parent="." unique_id=1803310300]
+
+[node name="CombatHurtbox" type="Area2D" parent="." unique_id=57034522]
+script = ExtResource("2_nujo5")
+metadata/_custom_type_script = "uid://c8bc0fdckjtcj"
+
+[node name="StatusController" type="Node2D" parent="." unique_id=1084411458]
+script = ExtResource("3_afods")
+TIME_TO_TICK = null
+metadata/_custom_type_script = "uid://yosmlqsqrogs"
+
+[node name="KnockbackController" type="Node" parent="." unique_id=1094018203]
+script = ExtResource("4_0t7ko")
+metadata/_custom_type_script = "uid://b1lojvqsqkhs2"
+
+[node name="--- Movement ---" type="Node" parent="." unique_id=1795513002]
+
+[node name="MovementController" type="Node2D" parent="." unique_id=1853136991]
+script = ExtResource("5_fhphq")
+metadata/_custom_type_script = "uid://dadiyubd72xa4"

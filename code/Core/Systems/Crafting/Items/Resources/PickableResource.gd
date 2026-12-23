@@ -1,58 +1,45 @@
 @tool
-extends Area2D
-class_name PickableResource
+class_name PickableResource extends Area2D
 
-#region Constants
-@export_group("Constants")
-const MIN_SPAWN_RANGE = 75
-const MAX_SPAWN_RANGE = 150
-#endregion
+const FOLLOW_SPEED := 650.0
+const COLLECT_DISTANCE := 8.0
 
-#region Data
-@export_group("Data")
+@export_range(0, 80, 5) var ammount: int
+@export var type: InventoryManager.ResourceType
 
-@export_subgroup("Info")
-@export_range(0, 80, 5) var ammount : int
-@export var type : InventoryManager.ResourceType
-var start_follow : bool = false
+@onready var sprite: Sprite2D = $Sprite2D
 
-@export_subgroup("Preloads")
-var mineral_icon : Texture2D = preload("uid://ekmbsrud0m58")
-var organic_icon : Texture2D = preload("uid://ci2fc814jymsq")
-var cristal_icon : Texture2D = preload("uid://cf22k8dv7sqdg")
-#endregion
+var mineral_icon: Texture2D = preload("uid://ekmbsrud0m58")
+var organic_icon: Texture2D = preload("uid://ci2fc814jymsq")
+var cristal_icon: Texture2D = preload("uid://cf22k8dv7sqdg")
 
-#region Nodes
-@export_category("Nodes")
-@onready var sprite = $Sprite2D
-@onready var player = $AnimationPlayer
-#endregion
+var _target: Player
 
-#region builtins
-func _ready():
-	if Engine.is_editor_hint(): return
+
+func _ready() -> void:
+	set_physics_process(false)
+	sprite.texture = get_texture()
+	set_process(Engine.is_editor_hint())
+
+
+func _process(_delta: float) -> void:
 	sprite.texture = get_texture()
 
-	if not area_entered.is_connected(_on_player_enter):
-		area_entered.connect(_on_player_enter)
+
+func _physics_process(delta: float) -> void:
+	if not is_instance_valid(_target) or not _target.is_inside_tree():
+		_target = null
+		set_physics_process(false)
+		return
+
+	var destination := _target.global_position
+	global_position = global_position.move_toward(destination, FOLLOW_SPEED * delta)
+	if global_position.distance_squared_to(destination) <= COLLECT_DISTANCE * COLLECT_DISTANCE:
+		set_physics_process(false)
+		InventoryManager.set_resource_and_queue(self)
 
 
-func _process(_delta):
-	if Engine.is_editor_hint():
-		sprite.texture = get_texture()
-	else:
-		if not start_follow:return
-
-		var player_pos = EntityManager.player.global_position
-
-		var tween = create_tween()
-		(
-			tween.tween_property(self, "position", player_pos, 1)
-			.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-		)
-#endregion
-
-func get_texture():
+func get_texture() -> Texture2D:
 	match type:
 		InventoryManager.ResourceType.MINERAL:
 			return mineral_icon
@@ -60,17 +47,12 @@ func get_texture():
 			return organic_icon
 		InventoryManager.ResourceType.CRISTAL:
 			return cristal_icon
-		
-
-static func spawn(
-	_type : InventoryManager.ResourceType, 
-	_ammount : int
-):
-	var pickable = PickableResource.new()
-	pickable.type = _type
-	pickable.ammount = _ammount
-	pickable.sprite.texture = pickable.get_texture()
+	return null
 
 
-func _on_player_enter(_area : Area2D):
-	start_follow = true
+func _on_player_enter(area: Area2D) -> void:
+	if Engine.is_editor_hint() or is_instance_valid(_target):
+		return
+	_target = area.get_parent() as Player
+	if _target:
+		set_physics_process(true)

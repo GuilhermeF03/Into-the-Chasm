@@ -1,20 +1,22 @@
 [gd_scene format=4 uid="uid://c4y8344kdlqw4"]
 
-[ext_resource type="Script" path="res://Core/Entities/Mob/Burrower.gd" id="1_3n21y"]
+[ext_resource type="Script" path="res://Core/Entities/Mob/Copper Paths/Riftscale/Riftscale.gd" id="1_3n21y"]
 [ext_resource type="Shader" uid="uid://c1olbbncr15i5" path="res://Core/Systems/Combat/Contacts/Hurtbox/Shader/hit_shader.gdshader" id="2_15f7h"]
-[ext_resource type="PackedScene" path="res://Systems/Combat/Statuses/StatusController.tscn" id="2_xgwrk"]
-[ext_resource type="BehaviorTree" uid="uid://cf1ceygyqtm7v" path="res://Core/Entities/Mob/AI/Trees/Basic_Burrower_BT.tres" id="3_jdivn"]
-
+[ext_resource type="Resource" path="res://Core/Entities/Mob/Copper Paths/Riftscale/Riftscale_D.tres" id="enemy_data"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Contacts/Hitbox/Hitbox.tscn" id="combat_hitbox"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Contacts/Hurtbox/Hurtbox.tscn" id="combat_hurtbox"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Status System/Status/StatusController.tscn" id="combat_status"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Knockback/KnockbackController.tscn" id="combat_knockback"]
+[ext_resource type="Script" path="res://Core/Systems/Animation/Components/AnimationController.gd" id="combat_animation"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ctdae"]
+radius = 11.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_042f5"]
 radius = 6.4
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_s0vdw"]
-radius = 192.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_042f5"]
+resource_local_to_scene = true
 shader = ExtResource("2_15f7h")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_value = 0.0
@@ -24,63 +26,60 @@ _data = PackedByteArray("AAADAAUAAAABAAAAoAAAAKAAAADGBAAAUklGRr4EAABXRUJQVlA4TLI
 size_override = Vector2(160, 160)
 
 [sub_resource type="Animation" id="Animation_nh7oy"]
-length = 0.5
-loop_mode = 1
+length = 0.22
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"times": PackedFloat32Array(0, 0.044, 0.088, 0.132, 0.176),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [14, 15, 16, 17, 18]
 }
 
 [sub_resource type="Animation" id="Animation_rovmp"]
-length = 0.5
+length = 0.24
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"times": PackedFloat32Array(0, 0.048, 0.096, 0.144, 0.192),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [19, 20, 21, 22, 23]
 }
 
 [sub_resource type="Animation" id="Animation_jdivn"]
-length = 0.5
-loop_mode = 1
+length = 0.22
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"times": PackedFloat32Array(0, 0.044, 0.088, 0.132, 0.176),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [11, 12, 13, 9, 10]
 }
 
 [sub_resource type="Animation" id="Animation_40b4n"]
-length = 0.5
-loop_mode = 1
+length = 0.24
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"times": PackedFloat32Array(0, 0.048, 0.096, 0.144, 0.192),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [6, 7, 8, 9, 10]
@@ -92,7 +91,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/path = NodePath("Sprite:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
@@ -104,7 +103,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/path = NodePath("Sprite:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
@@ -120,7 +119,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
@@ -135,7 +134,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/path = NodePath("Sprite:material:shader_parameter/flash_value")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -147,11 +146,12 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_s0vdw"]
 resource_name = "hit"
+length = 0.25
 step = 0.01
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/path = NodePath("Sprite:material:shader_parameter/flash_value")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -161,12 +161,25 @@ tracks/0/keys = {
 "values": [0.0, 1.0, 0.0, 1.0, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_tunnel"]
+length = 0.18
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [8, 9, 10]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c7awx"]
 _data = {
 &"Attack": SubResource("Animation_nh7oy"),
 &"Attack_cleanup": SubResource("Animation_rovmp"),
 &"Attack_setup": SubResource("Animation_jdivn"),
 &"Attack_telegraph": SubResource("Animation_40b4n"),
+&"Attack_tunnel": SubResource("Animation_tunnel"),
 &"Chase": SubResource("Animation_vcn6l"),
 &"Idle": SubResource("Animation_jxej6"),
 &"RESET": SubResource("Animation_fcule"),
@@ -176,85 +189,44 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf3bw"]
 radius = 6.21289
 
-[sub_resource type="BlackboardPlan" id="BlackboardPlan_042f5"]
-var/range_min/name = &"range_min"
-var/range_min/type = 3
-var/range_min/value = 100.0
-var/range_min/hint = 0
-var/range_min/hint_string = ""
-var/attack_speed/name = &"attack_speed"
-var/attack_speed/type = 3
-var/attack_speed/value = 600.0
-var/attack_speed/hint = 0
-var/attack_speed/hint_string = ""
-binding/pursue_speed = NodePath("..:CHASE_SPEED")
-binding/range_max = NodePath("..:RAYCAST_PATROL_DIST")
-
 [node name="Riftscale" type="CharacterBody2D"]
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(5, 5)
 collision_layer = 64
-collision_mask = 4
+collision_mask = 64
+motion_mode = 1
 script = ExtResource("1_3n21y")
+data = ExtResource("enemy_data")
+attack_range = 185.0
 metadata/_edit_group_ = true
 
-[node name="-- Raycasts --" type="Node" parent="."]
-
-[node name="SightRayCast" type="RayCast2D" parent="."]
-target_position = Vector2(100, 0)
-collision_mask = 8
-collide_with_areas = true
-
-[node name="PatrolRayCast" type="RayCast2D" parent="."]
-visible = false
-collision_mask = 0
-hit_from_inside = true
-
-[node name="-- Combat --" type="Node" parent="."]
-
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" parent="." instance=ExtResource("combat_hitbox")]
 visible = false
 collision_layer = 16
-collision_mask = 0
+collision_mask = 8
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 visible = false
 shape = SubResource("CircleShape2D_ctdae")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" parent="." instance=ExtResource("combat_hurtbox")]
 visible = false
-collision_layer = 0
+collision_layer = 32
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 shape = SubResource("CircleShape2D_042f5")
 
-[node name="Attack Area" type="Area2D" parent="."]
-visible = false
-scale = Vector2(0.2, 0.2)
-collision_layer = 0
-collision_mask = 8
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Area"]
-visible = false
-shape = SubResource("CircleShape2D_s0vdw")
-
-[node name="-- Status --" type="Node" parent="."]
-
-[node name="StatusController" parent="." instance=ExtResource("2_xgwrk")]
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="-- Misc --" type="Node" parent="."]
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="."]
 texture_filter = 1
 material = SubResource("ShaderMaterial_042f5")
 scale = Vector2(0.99999994, 0.99999994)
 texture = SubResource("PortableCompressedTexture2D_3n21y")
 hframes = 5
 vframes = 5
-frame = 14
 metadata/_aseprite_wizard_config_ = {
 "embed_tex": true,
 "i_mode": -1,
@@ -264,7 +236,7 @@ metadata/_aseprite_wizard_config_ = {
 "o_folder": "",
 "o_name": "",
 "only_visible": false,
-"player": "AnimationPlayer",
+"player": "Animation",
 "slice": "",
 "source": "res://Entities/Mobs/Copper Paths/Riftscale/Art/riftscale.aseprite"
 }
@@ -277,20 +249,25 @@ metadata/_aseprite_wizard_interface_config_ = {
 "slice_section": false
 }
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_c7awx")
-}
-autoplay = "idle"
+[node name="Animation" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_c7awx")
+script = ExtResource("combat_animation")
 
 [node name="Body" type="CollisionShape2D" parent="."]
 visible = false
 position = Vector2(0, -0.8)
 shape = SubResource("CircleShape2D_yf3bw")
 
-[node name="Behaviour Tree" type="BTPlayer" parent="."]
-behavior_tree = ExtResource("3_jdivn")
-blackboard_plan = SubResource("BlackboardPlan_042f5")
-
 [node name="Attack timer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Status" parent="." instance=ExtResource("combat_status")]
+
+[node name="Knockback" parent="." instance=ExtResource("combat_knockback")]
+
+[node name="AttackWarning" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(11.5, 0, 10, 5.75, 5.75, 10, 0, 11.5, -5.75, 10, -10, 5.75, -11.5, 0, -10, -5.75, -5.75, -10, 0, -11.5, 5.75, -10, 10, -5.75)
+closed = true
+width = 0.85
+default_color = Color(1, 0.53, 0.2, 0.9)

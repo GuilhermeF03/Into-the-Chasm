@@ -2,8 +2,8 @@ extends Node
 
 
 func resolve_attack(
-	attack : CombatHitbox,
-	target : CombatHurtbox
+	attack : Hitbox,
+	target : Hurtbox
 ) -> DamageData.DamageInfo:
 	# 1. Roll raw damage (intent)
 	
@@ -14,7 +14,7 @@ func resolve_attack(
 	var info := attack.damage_data.roll()
 
 	# 2. Apply elemental resistance
-	info = apply_resistance(info, target.combatant_data)
+	info = apply_resistance(info, target.combat_entity_data)
 
 	# 3. Final clamp
 	info.damage = max(0, int(info.damage))
@@ -23,7 +23,7 @@ func resolve_attack(
 
 func apply_resistance(
 	info : DamageData.DamageInfo,
-	combatant : CombatantData
+	combatant : CombatEntityData
 ) -> DamageData.DamageInfo:
 	if info.type != DamageData.DamageType.NORMAL:
 		return info

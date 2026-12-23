@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://5chqx18ukyyl"]
+
+[ext_resource type="Script" uid="uid://7et20x1sfdgb" path="res://Core/Systems/Combat/Items/Tools/Data/ToolData.gd" id="1_o8wiy"]
+[ext_resource type="Texture2D" uid="uid://boggllc67txtg" path="res://Core/Systems/Combat/Items/Tools/Potions/Poison Vial/Art/poison-vial.png" id="3_ro6wp"]
+
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Items/Tools/Potions/Poison Vial/[Usable] Poison Vial.tscn" id="2_effect"]
+
+[resource]
+script = ExtResource("1_o8wiy")
+effect = ExtResource("2_effect")
+name = "Poison Vial"
+type = 2
+texture = ExtResource("3_ro6wp")
+pickup_scale = 2.0
+metadata/_custom_type_script = "uid://7et20x1sfdgb"

@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://6bdvq6vmgmb" path="res://Core/Entities/Mob/Enemy.gd" id="1_m6r67"]
 [ext_resource type="Texture2D" uid="uid://dd0ev3s6uyahk" path="res://Core/Entities/Mob/Other/Dummy/Art/Dummy.png" id="1_xbvns"]
-[ext_resource type="Resource" uid="uid://cm2c73yuim15m" path="res://Core/Entities/Mob/Other/Dummy/[D] Dummy.tres" id="2_4bv5f"]
-[ext_resource type="PackedScene" uid="uid://dscvj7xpdri4f" path="res://Core/Systems/Combat/Contacts/Hurtbox/CombatHurtbox.tscn" id="3_m6r67"]
-[ext_resource type="PackedScene" uid="uid://b3i22gef6s8ly" path="res://Core/Systems/Combat/Contacts/Hitbox/CombatHitbox.tscn" id="4_4vbhs"]
+[ext_resource type="Resource" uid="uid://cm2c73yuim15m" path="res://Core/Entities/Mob/Other/Dummy/[Data] Dummy.tres" id="2_4bv5f"]
+[ext_resource type="PackedScene" uid="uid://dscvj7xpdri4f" path="res://Core/Systems/Combat/Contacts/Hurtbox/Hurtbox.tscn" id="3_m6r67"]
+[ext_resource type="PackedScene" uid="uid://b3i22gef6s8ly" path="res://Core/Systems/Combat/Contacts/Hitbox/Hitbox.tscn" id="4_4vbhs"]
 [ext_resource type="Script" uid="uid://dnp3don3qa830" path="res://Core/Systems/Animation/Components/AnimationController.gd" id="4_348lm"]
+[ext_resource type="PackedScene" path="res://Core/Systems/Combat/Status System/Status/StatusController.tscn" id="5_status"]
 
 [sub_resource type="Animation" id="Animation_sxowk"]
 length = 0.25
@@ -80,6 +81,8 @@ metadata/_custom_type_script = "uid://dnp3don3qa830"
 position = Vector2(0.5, 3)
 shape = SubResource("RectangleShape2D_xbvns")
 
+[node name="Status" parent="." instance=ExtResource("5_status")]
+
 [node name="Hurtbox" parent="." unique_id=137901022 instance=ExtResource("3_m6r67")]
 collision_layer = 32
 collision_mask = 4
@@ -92,6 +95,8 @@ shape = SubResource("RectangleShape2D_fo3c1")
 [node name="Hitbox" parent="." unique_id=2010956656 instance=ExtResource("4_4vbhs")]
 collision_layer = 16
 collision_mask = 8
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1741642067]
 position = Vector2(0.49999997, 2.9999998)

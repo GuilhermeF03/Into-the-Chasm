@@ -1,4 +1,4 @@
-extends Entity
+extends CombatEntity
 class_name Player
 
 #region Nodes
@@ -18,6 +18,16 @@ var data : PlayerData
 
 
 #region Lifecycle
+func _enter_tree() -> void:
+	EntityManager.player = self
+	data = EntityManager.player_data
+	if not data:
+		data = preload("res://Core/Entities/Player/PlayerData.tres").duplicate()
+		EntityManager.player_data = data
+	if data.curr_hp < 0:
+		data.curr_hp = data.max_hp
+
+
 func _ready() -> void:
 	super._ready()
 	# Signals
@@ -31,8 +41,8 @@ func _ready() -> void:
 
 
 #region Physics loop (continuous intent)
-func _physics_process(_delta: float) -> void:
-	if not InputManager.can_receive_input():
+func _physics_process(delta: float) -> void:
+	if inventory.handling_input or not InputManager.can_receive_input():
 		return
 
 	var input := Input.get_vector(
@@ -40,11 +50,11 @@ func _physics_process(_delta: float) -> void:
 		"move_up", "move_down"
 	)
 	
-	# Camera
-	# Movement
-	if InputManager.can_move():
-		camera.handle_camera()
+	var move_velocity := Vector2.ZERO
+	if InputManager.can_move() and not is_knocked_back():
 		movement.move(input)
+		move_velocity = get_real_velocity()
+	camera.handle_camera(move_velocity, delta)
 
 	# Combat
 	weapon.aim_at(get_global_mouse_position())
@@ -60,11 +70,11 @@ func _physics_process(_delta: float) -> void:
 
 #region Input loop (discrete actions)
 func _input(event: InputEvent) -> void:
-	if not InputManager.can_receive_input():
+	if inventory.handling_input or not InputManager.can_receive_input():
 		return
 
 	# Dodge
-	if event.is_action_pressed("dodge") and InputManager.can_move():
+	if event.is_action_pressed("dodge") and InputManager.can_move() and not is_knocked_back():
 		var input := Input.get_vector(
 			"move_left", "move_right",
 			"move_up", "move_down"
@@ -84,14 +94,6 @@ func _input(event: InputEvent) -> void:
 
 
 #region Combat reactions
-func _on_hurt(attacker_hitbox : CombatHitbox):
-	InputManager.block_movement()
-	
-	await super._on_hurt(attacker_hitbox)
-
-	InputManager.allow_all()
-
-
 func _on_status_dealt(status: Status) -> void:
 	InputManager.block_all()
 
@@ -120,8 +122,8 @@ func _on_flip_y(value : bool):
 #endregion
 
 #region interface functions
-func get_data() -> CombatantData: return data
-func update_data(new_data : CombatantData): 
+func get_data() -> CombatEntityData: return data
+func update_data(new_data: CombatEntityData) -> void:
 	EntityManager.player_data = new_data
-	data = new_data
+	data = new_data as PlayerData
 #endregion

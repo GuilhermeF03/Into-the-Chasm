@@ -1,2 +1,2 @@
-extends CombatantData
+extends CombatEntityData
 class_name PlayerData

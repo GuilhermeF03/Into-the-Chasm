@@ -1,5 +1,6 @@
-extends Node2D
-class_name MovementController
+@icon("res://addons/at-icons/node2d/arrow_x.svg")
+class_name MovementController extends Node2D
+
 
 #region Constants
 @export_group("Constants")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://0r3mci1jljw0"]
+
+[ext_resource type="Script" uid="uid://b3a7wvw5seka3" path="res://Core/Systems/Combat/Status System/Status/Poison/PoisonStatus.gd" id="1_2wx7x"]
+[ext_resource type="PackedScene" uid="uid://cqj3pnlfa2bb4" path="res://Core/Systems/Combat/Status System/Effects/Shader/ShaderEffect.tscn" id="2_lyrnl"]
+[ext_resource type="Texture2D" uid="uid://brn25l8b2axym" path="res://Core/Systems/Combat/Items/Tools/Potions/Poison Vial/Art/poison-bubble.png" id="4_o1sg6"]
+[ext_resource type="Material" uid="uid://bxuaygs6u2rda" path="res://Core/Systems/Combat/Status System/Status/Poison/Shader/poison_particles.tres" id="5_g4lf4"]
+[ext_resource type="Script" path="res://Core/Systems/Combat/Status System/Effects/Damage/TickedDamage.gd" id="6_tick"]
+[ext_resource type="Script" path="res://Core/Systems/Combat/Data/DamageData.gd" id="7_damage"]
+
+[sub_resource type="Resource" id="Resource_poison_damage"]
+script = ExtResource("7_damage")
+elements = Array[int]([2])
+
+[node name="Poison Status" type="Node2D" unique_id=1019468108]
+script = ExtResource("1_2wx7x")
+
+[node name="ShaderEffect" parent="." unique_id=6749717 instance=ExtResource("2_lyrnl")]
+color = Color(0, 1, 0, 1)
+element = 2
+
+[node name="PoisonDamage" type="Node2D" parent="."]
+script = ExtResource("6_tick")
+element = 2
+damage_data = SubResource("Resource_poison_damage")
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=2068546175]
+amount = 2
+amount_ratio = 0.5
+texture = ExtResource("4_o1sg6")
+randomness = 0.25
+process_material = ExtResource("5_g4lf4")

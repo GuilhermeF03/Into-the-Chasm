@@ -4,7 +4,7 @@ class_name WeaponController
 #region Nodes
 @export_group("Nodes")
 @onready var handler : Node2D = $WeaponHandler
-var handled_weapon : WeaponItem
+var handled_weapon: UsableWeapon
 #endregion
 
 #region Data
@@ -13,7 +13,7 @@ var can_attack := true
 #endregion
 
 #region Signals
-signal on_hit()#(target : CombatHurtbox)
+signal on_hit()
 #endregion
 
 
@@ -24,7 +24,6 @@ func _ready() -> void:
 
 	if InventoryManager.curr_weapon:
 		set_weapon(InventoryManager.curr_weapon)
-	InventoryManager.weapon_changed.connect(set_weapon)
 #endregion
 
 
@@ -48,7 +47,8 @@ func try_attack() -> void:
 func try_special_attack() -> void:
 	if (
 		handled_weapon == null
-		or handled_weapon.effect == null
+		or not can_attack
+		or not handled_weapon.has_special_attack()
 		or InventoryManager.weapon_ability_progress < 100
 	):
 		return
@@ -60,24 +60,23 @@ func try_special_attack() -> void:
 
 
 #region Weapon handling
-func set_weapon(weapon_item: WeaponItem) -> void:
-	if weapon_item == null:
-		return
-
+func set_weapon(data: WeaponData) -> bool:
+	if not data.equipped_scene or not data.equipped_scene.can_instantiate():
+		return false
+	var weapon := data.equipped_scene.instantiate()
+	if not weapon is UsableWeapon:
+		weapon.free()
+		return false
+	weapon.data = data
 	if handled_weapon:
 		handler.remove_child(handled_weapon)
-
-	handled_weapon = weapon_item
-	handled_weapon.reparent(handler, false)
-	handled_weapon.z_index = 1
-
-	# Signals from weapon
-	handled_weapon.handleable.can_use.connect(_on_can_attack_changed)
-	handled_weapon.handleable.hitbox.on_hit.connect(func(target):
-		on_hit.emit(target)
-	)
-
-	handled_weapon.anim_player.play("idle")
+		handled_weapon.queue_free()
+	handled_weapon = weapon
+	can_attack = true
+	handled_weapon.can_use.connect(_on_can_attack_changed)
+	handled_weapon.attack_landed.connect(InventoryManager.register_attack)
+	handler.add_child(handled_weapon)
+	return true
 #endregion
 
 

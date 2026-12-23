@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Into the Chasm"
+run/main_scene="res://Core/Levels/Procedural/Meta/Level/LevelContainer.tscn"
 config/version="0.0.3"
 config/tags=PackedStringArray("roguelite")
 config/features=PackedStringArray("4.8", "Forward Plus")
@@ -390,4 +391,3 @@ common/physics_interpolation=true
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-2d/snap/snap_2d_transforms_to_pixel=true

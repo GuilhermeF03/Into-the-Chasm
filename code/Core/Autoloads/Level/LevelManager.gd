@@ -43,23 +43,26 @@ func _ready():
 #endregion
 
 #region Room Management
-func open_room(room_id : StringName):
-	var room_data : RoomData = level.data.layout.rooms[room_id].data
-	var room_node : Room = level.get_room(room_id)
-	
-	for connection : RoomConnection in room_data.connections:
-		var door_id = connection.id.split("_")[1]
-		var next_room_str = connection.connect_to.split("_")
-		var next_room_id = next_room_str[0]
-		var next_room_door_id = next_room_str[1]
-		
-		var curr_door_node : Door = room_node.get_door(door_id)
-		curr_door_node.open()
-		
-		var next_door_node : Door = (
-			level.get_room(next_room_id).get_door(next_room_door_id)
-		)
-		next_door_node.open()
+func open_room(room_id: StringName) -> void:
+	var room := level.get_room(room_id) if is_instance_valid(level) else null
+	if room and not is_instance_valid(room.enemy):
+		_set_room_doors(room, true)
+
+
+func close_room(room_id: StringName) -> void:
+	_set_room_doors(level.get_room(room_id), false)
+
+
+func _set_room_doors(room: Room, opened: bool) -> void:
+	for connection in room.data.connections:
+		var other := connection.connect_to.split("_")
+		var neighbor := level.get_room(other[0])
+		if opened and neighbor.combat_locked:
+			continue
+
+		var door_id := connection.id.get_slice("_", 1)
+		room.get_door(door_id).set_open(opened)
+		neighbor.get_door(other[1]).set_open(opened)
 
 
 func get_closest_room(position : Vector2) -> StringName:
@@ -78,40 +81,31 @@ func get_closest_room(position : Vector2) -> StringName:
 #endregion
 
 #region Spawning
-func spawn(
-	node : Node2D, 
-	position : Vector2 = Vector2.ZERO,
-	curr_room : bool = false
-):
-	if curr_room and level:
-		var closest_room_id: StringName = get_closest_room(node.global_position)
-		var room : Room = level.get_room(closest_room_id)
-		room.add_child(node)
-		node.set_owner(room)
-		node.global_position = position
-	else:
-		node.global_position = position
-		scene.add_child(node)
-		
-func reparent_node(
-	node : Node2D, 
-	position : Vector2 = Vector2.ZERO,
-	curr_room : bool = false
-):
-	if curr_room and level:
-		var closest_room_id: StringName = get_closest_room(node.global_position)
-		var room : Room = level.get_room(closest_room_id)
-		
-		node.reparent(room)
-		node.global_position = position
-	else:
-		node.reparent(scene)
-		node.global_position = position
-		
+func spawn(node: Node2D, position := Vector2.ZERO, curr_room := false) -> void:
+	var parent := _spawn_parent(position, curr_room)
+	parent.add_child(node)
+	node.global_position = position
+	node.reset_physics_interpolation()
 
-func spawn_bullet(bullet : Node2D, position : Vector2 = Vector2.ZERO):
-	bullet.global_position = position
+
+func reparent_node(node: Node2D, position := Vector2.ZERO, curr_room := false) -> void:
+	node.reparent(_spawn_parent(position, curr_room))
+	node.global_position = position
+	node.reset_physics_interpolation()
+
+
+func spawn_bullet(bullet: Node2D, position := Vector2.ZERO) -> void:
 	bullets.add_child(bullet)
+	bullet.global_position = position
+	bullet.reset_physics_interpolation()
+
+
+func _spawn_parent(position: Vector2, curr_room: bool) -> Node:
+	if curr_room and is_instance_valid(level):
+		var room := level.get_room(get_closest_room(position))
+		if room:
+			return room
+	return get_tree().current_scene
 #endregion
 
 #region Helpers

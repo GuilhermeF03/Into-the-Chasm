@@ -49,7 +49,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_kuv2n"]
-resource_name = "Close_2"
+resource_name = "Open"
 length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false

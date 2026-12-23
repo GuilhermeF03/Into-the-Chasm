@@ -37,5 +37,6 @@ func _process(_delta: float) -> void:
 
 
 func on_gui_input(_event: InputEvent) -> void:
-	if recipe.can_craft(): recipe.craft()
+	if recipe:
+		recipe.craft()
 #endregion

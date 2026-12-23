@@ -1,10 +1,9 @@
 @abstract
-extends Node2D
-class_name WeaponEffect
-
+class_name WeaponEffect extends Node2D
 #region Signals
 signal finished
 #endregion
 
-@abstract
-func apply(entity : Entity) -> void
+func apply(entity : CombatEntity) -> void:
+	finished.emit()
+	pass

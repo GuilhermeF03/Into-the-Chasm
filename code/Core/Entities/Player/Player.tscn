@@ -1,18 +1,14 @@
 [gd_scene format=3 uid="uid://d0mst4eki2yyd"]
 
 [ext_resource type="Script" uid="uid://b1wm3dahmoc0q" path="res://Core/Entities/Player/Player.gd" id="1_3iq6n"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_fvu4l"]
 [ext_resource type="Script" uid="uid://d2uhr5myy182" path="res://Core/Entities/Player/Controllers/CameraController.gd" id="2_hacra"]
 [ext_resource type="PackedScene" uid="uid://dd1bjjaxa7dur" path="res://Core/Entities/Player/Inventory/Inventory.tscn" id="2_urbfw"]
 [ext_resource type="Material" uid="uid://b10lp1h4nbjjq" path="res://Core/Systems/Combat/Contacts/Hurtbox/Shader/hit_shader_material.tres" id="2_uw7o4"]
-[ext_resource type="PackedScene" uid="uid://dscvj7xpdri4f" path="res://Core/Systems/Combat/Contacts/Hurtbox/CombatHurtbox.tscn" id="2_vfu44"]
+[ext_resource type="PackedScene" uid="uid://dscvj7xpdri4f" path="res://Core/Systems/Combat/Contacts/Hurtbox/Hurtbox.tscn" id="2_vfu44"]
 [ext_resource type="PackedScene" uid="uid://wgoqu77dgcg8" path="res://Core/Systems/Combat/Knockback/KnockbackController.tscn" id="2_vp70m"]
 [ext_resource type="Texture2D" uid="uid://ct15olca7m1sy" path="res://Core/Entities/Player/Art/player.png" id="3_5x0oj"]
 [ext_resource type="PackedScene" uid="uid://bn22lpcq2hs5r" path="res://Core/Systems/Combat/Status System/Status/StatusController.tscn" id="4_70avk"]
-[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="7_ikipm"]
 [ext_resource type="Script" uid="uid://dgsc24vwamctl" path="res://Core/Entities/Player/Controllers/WeaponHandler.gd" id="7_jynvv"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="8_kuc5k"]
-[ext_resource type="Material" uid="uid://p258o30kdie5" path="res://Core/Systems/Combat/Status System/Status/Heal/Shader/heal_shader_material.tres" id="8_uw7o4"]
 [ext_resource type="PackedScene" uid="uid://5xry0mnc8j7o" path="res://Core/Entities/Player/HUD/HUD.tscn" id="9_hyecf"]
 [ext_resource type="Script" uid="uid://cyqxjwgjfm1yp" path="res://Core/Entities/Player/Controllers/ToolsController.gd" id="12_061yh"]
 [ext_resource type="Script" uid="uid://dadiyubd72xa4" path="res://Core/Systems/Movement/Components/MovementController.gd" id="12_lmeus"]
@@ -29,9 +25,6 @@ height = 64.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_3xweo"]
 radius = 96.0
 
-[sub_resource type="Resource" id="Resource_2evhq"]
-script = ExtResource("8_kuc5k")
-
 [sub_resource type="Animation" id="Animation_lmeus"]
 length = 0.001
 tracks/0/type = "value"
@@ -45,30 +38,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:material")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_uw7o4")]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite:material:shader_parameter/flash_color")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_gallu"]
@@ -87,47 +56,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0, 1.0, 0.0, 1.0, 0.0]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:material")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("2_uw7o4"), null]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite:material:shader_parameter/flash_color")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_061yh"]
-resource_name = "heal"
-length = 5.0
-step = 0.025
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:material")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("8_uw7o4"), null]
-}
 
 [sub_resource type="Animation" id="Animation_jynvv"]
 resource_name = "hit"
@@ -144,18 +72,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 1.0, 0.0, 1.0, 0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite:material")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("2_uw7o4"), null]
 }
 
 [sub_resource type="Animation" id="Animation_gdeu0"]
@@ -351,7 +267,6 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_lmeus"),
 &"deal_status": SubResource("Animation_gallu"),
-&"heal": SubResource("Animation_061yh"),
 &"hit": SubResource("Animation_jynvv"),
 &"idle_down": SubResource("Animation_gdeu0"),
 &"idle_up": SubResource("Animation_u0rdc"),
@@ -389,8 +304,7 @@ shape = SubResource("CapsuleShape2D_vp70m")
 script = ExtResource("7_jynvv")
 
 [node name="WeaponHandler" type="Node2D" parent="Weapon" unique_id=548385909]
-position = Vector2(50, 0)
-scale = Vector2(5, 5)
+position = Vector2(20, 0)
 
 [node name="Tools" type="Node2D" parent="." unique_id=370507806]
 script = ExtResource("12_061yh")
@@ -434,34 +348,11 @@ script = ExtResource("12_lmeus")
 
 [node name="-- MISC --" type="Node" parent="." unique_id=1722999934]
 
-[node name="Camera" type="Camera2D" parent="." unique_id=1735841516 node_paths=PackedStringArray("camera")]
+[node name="Camera" type="Camera2D" parent="." unique_id=1735841516]
 physics_interpolation_mode = 1
-top_level = true
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(1.3, 1.3)
 process_callback = 0
-position_smoothing_speed = 1.0
-drag_left_margin = 0.3
-drag_top_margin = 0.3
-drag_right_margin = 0.3
-drag_bottom_margin = 0.3
-editor_draw_limits = true
-editor_draw_drag_margin = true
 script = ExtResource("2_hacra")
-camera = NodePath("../PhantomCamera2D")
-
-[node name="PhantomCameraHost" type="Node" parent="Camera" unique_id=331288247]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("2_fvu4l")
-
-[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=599439830 node_paths=PackedStringArray("follow_target")]
-top_level = true
-script = ExtResource("7_ikipm")
-follow_mode = 5
-follow_target = NodePath("..")
-zoom = Vector2(1.5, 1.5)
-tween_resource = SubResource("Resource_2evhq")
-draw_limits = true
 
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=1214043483]
 libraries/ = SubResource("AnimationLibrary_4p46q")
@@ -491,7 +382,13 @@ metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": false,
 "layer_section": false,
 "output_section": true,
-"pending_changes": {},
+"pending_changes": {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"scale": "1.0",
+"source_uid": -1
+},
 "slice_section": false
 }
 metadata/_aseprite_wizard_source_file_hash_ = "86cf4bab82009ad414faec216bd874d6"
@@ -499,6 +396,3 @@ metadata/_aseprite_wizard_source_file_hash_ = "86cf4bab82009ad414faec216bd874d6"
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1950259394]
 position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_0n3kf")
-
-[connection signal="area_entered" from="Collect" to="." method="_on_item_collect"]
-[connection signal="animation_finished" from="Animation" to="." method="_on_animation_finished"]

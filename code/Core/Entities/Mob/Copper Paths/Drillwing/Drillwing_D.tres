@@ -1,13 +1,21 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://d8iax4t60i1t"]
 
-[ext_resource type="Script" uid="uid://frsm01x8vww3" path="res://Core/Systems/Combat/Data/LootEntry.gd" id="1_j80mn"]
+[ext_resource type="Script" uid="uid://frsm01x8vww3" path="res://Core/Objects/LootEntry.gd" id="1_j80mn"]
 [ext_resource type="Script" uid="uid://dih5uka4r4nol" path="res://Core/Entities/Mob/EnemyData.gd" id="1_xc3e4"]
+[ext_resource type="Script" path="res://Core/Systems/Combat/Data/DamageData.gd" id="damage_data"]
 
 [sub_resource type="Resource" id="Resource_frlib"]
 script = ExtResource("1_j80mn")
 metadata/_custom_type_script = "uid://frsm01x8vww3"
 
+[sub_resource type="Resource" id="AttackDamage"]
+script = ExtResource("damage_data")
+
 [resource]
 script = ExtResource("1_xc3e4")
+damage_data = SubResource("AttackDamage")
+move_speed = 155.0
+attack_speed = 980.0
+attack_cooldown = 0.7
 loot_table = Array[ExtResource("1_j80mn")]([SubResource("Resource_frlib")])
 metadata/_custom_type_script = "uid://dih5uka4r4nol"

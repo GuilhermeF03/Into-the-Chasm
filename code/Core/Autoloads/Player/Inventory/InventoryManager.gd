@@ -21,12 +21,6 @@ const INITIAL_TOOLS : int = 3
 const REGISTERED_ATTACK_PROGRESS_AMOUNT = 20
 #endregion
 
-#region Nodes
-@export_group("Nodes")
-var tool_node = preload("uid://hvirmd1rmgea")
-var weapon_node := preload("uid://brwb01jvpywd1")
-#endregion
-
 #region Data
 @export_group("Data")
 
@@ -38,13 +32,13 @@ var cristals : int
 enum ResourceType{MINERAL, ORGANIC, CRISTAL}
 
 @export_subgroup("Weapon")
-var curr_weapon : WeaponItem
+var curr_weapon: WeaponData
 var weapon_ability_progress : float = 0.0
 
 @export_subgroup("Tools")
 var curr_tool_idx = -1
-var curr_tool : ToolData = null
-var tools : Array[ToolData] = []
+var curr_tool: ToolInstance
+var tools: Array[ToolInstance] = []
 var curr_tools_size = INITIAL_TOOLS
 
 @export_subgroup("Trinkets")
@@ -61,7 +55,7 @@ var recipes : Array[RecipeData]
 signal resource_changed(resource : ResourceType, ammount : int)
 
 @export_subgroup("Weapon")
-signal weapon_changed(weapon : WeaponItem)
+signal weapon_changed(weapon: WeaponData)
 signal weapon_ability_progress_changed(value : float)
 
 @export_subgroup("Tools")
@@ -69,7 +63,6 @@ signal tool_unequipped(index : int)
 signal tool_selected(index : int)
 signal tool_slots_upgraded(ammount : int)
 signal tool_equipped(tool : ToolData, index : int)
-signal tool_used(tool : ToolData)
 
 @export_subgroup("Trinkets")
 signal trinket_added(trinket : TrinketData)
@@ -88,6 +81,21 @@ func _enter_tree() -> void:
 
 
 #region Setters
+func reset_run(starting_weapon: WeaponData) -> void:
+	minerals = 0
+	organics = 0
+	cristals = 0
+	curr_weapon = starting_weapon
+	weapon_ability_progress = 0.0
+	curr_tool_idx = -1
+	curr_tool = null
+	curr_tools_size = INITIAL_TOOLS
+	tools.resize(curr_tools_size)
+	tools.fill(null)
+	trinkets.clear()
+	recipes.clear()
+
+
 func set_resource_and_queue(item : PickableResource, override : bool = false):
 	var resource = item.type
 	var ammount = item.ammount
@@ -114,17 +122,48 @@ func set_resource(resource : ResourceType, ammount : int, override : bool = fals
 	resource_changed.emit(resource, new_amount)
 
 
-func set_weapon(weapon_item : WeaponItem):
-	# drop old weapon
+func try_pick_up(data: ItemData, tool: ToolInstance = null) -> bool:
+	if not data:
+		return false
+	match data.type:
+		ItemData.ItemType.Weapon:
+			return set_weapon(data as WeaponData)
+		ItemData.ItemType.Tool:
+			var definition := data as ToolData
+			if not definition:
+				return false
+			return equip_tool(tool if tool else ToolInstance.new(definition))
+		ItemData.ItemType.Recipe:
+			if data is RecipeData:
+				add_recipe(data)
+				return true
+		ItemData.ItemType.Trinket:
+			if data is TrinketData:
+				add_trinket(data)
+				return true
+	return false
+
+
+func spawn_pickup(player: Player, data: ItemData, tool: ToolInstance = null) -> void:
+	var scene: PackedScene = load("res://Core/Items/Data/PickableItem.tscn")
+	var pickup := scene.instantiate() as PickableItem
+	pickup.data = data
+	pickup.tool = tool
+	player.get_parent().add_child(pickup)
+	pickup.global_position = player.global_position
+	pickup.reset_physics_interpolation()
+	pickup.scatter()
+
+
+func set_weapon(data: WeaponData) -> bool:
+	var player := get_tree().get_first_node_in_group("Player") as Player
+	if not data or not player or not player.weapon.set_weapon(data):
+		return false
 	if curr_weapon:
-		LevelManager.reparent_node(
-			curr_weapon, 
-			EntityManager.player.global_position, 
-			true
-		)
-	
-	curr_weapon = weapon_item
-	weapon_changed.emit(curr_weapon)
+		spawn_pickup(player, curr_weapon)
+	curr_weapon = data
+	weapon_changed.emit(data)
+	return true
 	
 	
 func register_attack():
@@ -142,90 +181,72 @@ func register_special():
 
 
 #region Tools
-func equip_tool(tool : ToolData):
-	print("%s: emit equipped" % [name])
-	var available_slot = tools.find(null)
-	
-	# Find next available spot
-	if available_slot != -1:
-		tools[available_slot] = tool
-		tool_equipped.emit(tool, available_slot)
-		
-		if available_slot == 0 and curr_tool == null:
-			curr_tool = tool
-			select_tool(0)
-	else: 
-		var idx = curr_tools_size - 1 # No space - swap with last tool
-		tools[idx] = tool
-		tool_equipped.emit(tool, idx)
+func equip_tool(tool: ToolInstance) -> bool:
+	if tool.remaining_uses <= 0:
+		return false
+	var index := tools.find(null)
+	if index == -1:
+		var player := get_tree().get_first_node_in_group("Player") as Player
+		if not player or not curr_tool:
+			return false
+		index = curr_tool_idx
+		var replaced_tool := tools[index]
+		spawn_pickup(player, replaced_tool.data, replaced_tool)
+	tools[index] = tool
+	tool_equipped.emit(tool.data, index)
+	if not curr_tool or curr_tool_idx == index:
+		select_tool(index)
+	return true
 
 
-func unequip_tool(index: int, was_dropped: bool = false) -> void:
-	if tools.is_empty(): return
-	
-	# Wrapp index
-	var wrapped_index = MathUtilities.mod_wrap(index, tools.size())
-	var tool = tools[wrapped_index]
-	tools.remove_at(wrapped_index)
-	tool_unequipped.emit(wrapped_index)
-	
-	## Didn't remove at the back -> re-update UI
-	if wrapped_index != tools.size():
-		for i in range(0, curr_tools_size):
-			if i >= tools.size():
-				tool_unequipped.emit(i)
-				continue
-			tool_equipped.emit(tools[i], i)
-	
-	# Drop tool back into world
-	if tool != null and was_dropped:
-		var _tool_node: PickableTool = tool_node.instantiate()
-		_tool_node.set_data(tool)
-		LevelManager.spawn(_tool_node, EntityManager.player.global_position, true)
-
-	# If current selected tool was removed, pick next available one
-	if curr_tool == tool:
-		if tools.is_empty():
-			select_tool(null)
-			curr_tool = null
-		else:
-			# keep selection on same slot if still valid, otherwise first non-null
-			var next_index = clamp(wrapped_index, 0, tools.size() - 1)
-			curr_tool = tools[next_index]
-			select_tool(next_index)
+func select_tool(index: int) -> void:
+	curr_tool_idx = index
+	curr_tool = tools[index] if index >= 0 else null
+	tool_selected.emit(index)
 
 
-func select_tool(index):
-	## No list
-	if index == null:
-		curr_tool_idx = null
-		tool_selected.emit(null)
-	## Wrap index
-	if tools.is_empty(): return
-	
-	var wrapped_index = MathUtilities.mod_wrap(index, tools.size())
-	var selected_tool = tools[wrapped_index]
-	
-	curr_tool = selected_tool
-	curr_tool_idx = wrapped_index
-	tool_selected.emit(wrapped_index)
-	
-	
-func add_tool_slots(ammount : int):
-	curr_tools_size = clamp(curr_tools_size + ammount, 0, MAX_TOOLS)
-	tool_slots_upgraded.emit(ammount)
-	
-	
-func consume_tool():
-	if curr_tool == null: return
-	curr_tool.usage -= 1
-	tool_used.emit(curr_tool)
-	if curr_tool.usage <= 0:
-		unequip_tool(curr_tool_idx, false)
-		
+func cycle_tool(step: int) -> void:
+	for offset in range(1, tools.size() + 1):
+		var index := posmod(curr_tool_idx + offset * step, tools.size())
+		if tools[index]:
+			select_tool(index)
+			return
+	select_tool(-1)
 
-func drop_tool(index : int):
-	unequip_tool(index, true)
+
+func add_tool_slots(amount: int) -> void:
+	var previous_size := tools.size()
+	curr_tools_size = clampi(previous_size + amount, previous_size, MAX_TOOLS)
+	tools.resize(curr_tools_size)
+	tool_slots_upgraded.emit(curr_tools_size - previous_size)
+
+
+func consume_tool(tool: ToolInstance) -> void:
+	var index := tools.find(tool)
+	if index == -1:
+		return
+	tool.remaining_uses -= 1
+	if tool.remaining_uses == 0:
+		_unequip_tool(index)
+
+
+func drop_tool(index: int) -> void:
+	if index < 0 or index >= tools.size() or not tools[index]:
+		return
+	var player := get_tree().get_first_node_in_group("Player") as Player
+	if not player:
+		return
+	var tool := tools[index]
+	spawn_pickup(player, tool.data, tool)
+	_unequip_tool(index)
+
+
+func _unequip_tool(index: int) -> void:
+	tools[index] = null
+	tool_unequipped.emit(index)
+	if curr_tool_idx == index:
+		cycle_tool(1)
+
 #endregion
 
 

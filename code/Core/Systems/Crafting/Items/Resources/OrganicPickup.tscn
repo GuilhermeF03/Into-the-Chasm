@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Core/Systems/Crafting/Items/Resources/PickableResource.tscn" id="1_pickup"]
+
+[node name="Organics" instance=ExtResource("1_pickup")]
+ammount = 5
+type = 1

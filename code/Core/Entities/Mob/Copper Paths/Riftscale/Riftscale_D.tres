@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://Core/Entities/Mob/EnemyData.gd" id="enemy_data"]
+[ext_resource type="Script" path="res://Core/Systems/Combat/Data/DamageData.gd" id="damage_data"]
+
+[sub_resource type="Resource" id="AttackDamage"]
+script = ExtResource("damage_data")
+
+[resource]
+script = ExtResource("enemy_data")
+damage_data = SubResource("AttackDamage")
+move_speed = 135.0
+attack_speed = 1120.0
+attack_cooldown = 0.75

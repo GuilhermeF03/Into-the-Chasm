@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Core/Levels/Procedural/Biomes/Placeholder/RoomA.tscn" id="1_square"]
+[ext_resource type="Texture2D" path="res://Core/Levels/Procedural/Biomes/Placeholder/PlaceholderTiles.png" id="2_tiles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cover"]
+size = Vector2(30, 22)
+
+[node name="CoverRoom" instance=ExtResource("1_square")]
+
+[node name="ChestDefault" parent="." index="4"]
+position = Vector2(192, 146)
+
+[node name="EnemySpawn" parent="." index="5"]
+position = Vector2(162, 222)
+
+[node name="NorthCover" type="StaticBody2D" parent="." index="7"]
+position = Vector2(112, 122)
+z_index = 1
+collision_layer = 64
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="NorthCover"]
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+position = Vector2(0, -4)
+
+[node name="Collision" type="CollisionShape2D" parent="NorthCover"]
+shape = SubResource("RectangleShape2D_cover")
+
+[node name="SouthCover" type="StaticBody2D" parent="." index="8"]
+position = Vector2(272, 274)
+z_index = 1
+collision_layer = 64
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="SouthCover"]
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+position = Vector2(0, -4)
+
+[node name="Collision" type="CollisionShape2D" parent="SouthCover"]
+shape = SubResource("RectangleShape2D_cover")
